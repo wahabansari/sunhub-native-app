@@ -53,6 +53,8 @@ export interface DetailDocument {
 
 export interface ProductDetail {
   id: string;
+  /** The seller account that owns the product; the wishlist API asks for it. */
+  ownerId?: string;
   name: string;
   brand?: string;
   category?: string;

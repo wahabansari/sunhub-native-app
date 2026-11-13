@@ -6,7 +6,7 @@ import { FilterSheet } from '@/components/listing/filter-sheet';
 import { ResultGrid } from '@/components/listing/result-grid';
 import { useDealList } from '@/hooks/use-deal-list';
 import { useDealFilterOptions } from '@/hooks/use-listing-options';
-import { useRequireAuth } from '@/hooks/use-require-auth';
+import { useStartChat } from '@/hooks/use-trader';
 import type { DealFilters } from '@/types/listing';
 import {
   countSelected,
@@ -23,7 +23,7 @@ export function useDealsPane(
   active: boolean,
 ): MarketplacePane {
   const router = useRouter();
-  const requireAuth = useRequireAuth();
+  const chat = useStartChat();
   const [filters, setFilters] = useState<DealFilters>(() => parseDealParams(params));
   const [sheetKey, setSheetKey] = useState<number | null>(null);
   const options = useDealFilterOptions();
@@ -51,8 +51,8 @@ export function useDealsPane(
           <DealGridCard
             deal={deal}
             onPress={() => router.push(`/deals/${deal.id}`)}
-            onChat={() => requireAuth('Chat')}
-            onOffer={() => requireAuth('Offers')}
+            onChat={() => chat.start(deal.id)}
+            onOffer={() => chat.start(deal.id)}
           />
         )}
         countLabel={countLabel}

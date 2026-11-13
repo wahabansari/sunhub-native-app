@@ -22,3 +22,8 @@ export function asStringArray(value: unknown): string[] {
 
   return value.filter((entry): entry is string => typeof entry === 'string');
 }
+
+/** The API reports success as `true` on some servers and `1` on others (QAS). */
+export function isSuccessStatus(value: unknown): boolean {
+  return value === true || value === 1 || value === '1';
+}

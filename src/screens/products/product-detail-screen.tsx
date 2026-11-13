@@ -6,8 +6,11 @@ import { BottomBar, DetailCard, ImageGallery, SpecTable } from '@/components/lis
 import { EmptyState, LoadingState } from '@/components/listing/empty-state';
 import { ListingHeader } from '@/components/listing/listing-header';
 import { useGoBack } from '@/hooks/use-go-back';
+import { ReviewsSection } from '@/components/reviews/reviews-section';
 import { useAddToCart } from '@/hooks/use-cart';
 import { useCartAction } from '@/hooks/use-cart-action';
+import { useWishlistToggle } from '@/hooks/use-wishlist';
+import { colors } from '@/theme/tokens';
 import { useProductDetail } from '@/hooks/use-product-detail';
 import type { ProductDetail } from '@/types/listing';
 import { formatMoney } from '@/utils/home-format';
@@ -73,6 +76,9 @@ function ProductBody({ product }: { product: ProductDetail }) {
             {product.shippingLabel}. Freight options are confirmed at checkout.
           </Text>
         </DetailCard>
+        <DetailCard>
+          <ReviewsSection uuid={product.id} />
+        </DetailCard>
       </ScrollView>
       <BottomBar>
         <QuantityStepper value={quantity} min={product.moq} max={max} onChange={setQuantity} />
@@ -95,10 +101,23 @@ export function ProductDetailScreen({ uuid }: { uuid: string }) {
   const goBack = useGoBack();
   const cartAction = useCartAction();
   const { product, isPlaceholder, isLoading, error, retry } = useProductDetail(uuid);
+  const heart = useWishlistToggle(uuid, product?.ownerId);
 
   return (
     <View className="flex-1 bg-white">
-      <ListingHeader title="Product" onBack={goBack} actions={[cartAction]} />
+      <ListingHeader
+        title="Product"
+        onBack={goBack}
+        actions={[
+          {
+            icon: heart.isWishlisted ? 'heartFilled' : 'heart',
+            label: heart.isWishlisted ? 'Remove from wishlist' : 'Save to wishlist',
+            color: heart.isWishlisted ? colors.primary : colors.ink,
+            onPress: heart.toggle,
+          },
+          cartAction,
+        ]}
+      />
       {isLoading ? <LoadingState /> : null}
       {!isLoading && error ? (
         <EmptyState

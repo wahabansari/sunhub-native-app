@@ -1,8 +1,8 @@
-import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { toUserMessage } from '@/errors';
 import { accountDataService } from '@/services/account';
-import type { AccountPage, PasswordChange } from '@/types/account';
+import type { AccountPage, PasswordChange, SecurityQuestionAnswer } from '@/types/account';
 
 type Fetcher<T> = (page: number) => Promise<AccountPage<T>>;
 
@@ -58,5 +58,38 @@ export function useDeleteCard() {
   return useMutation({
     mutationFn: (id: string) => accountDataService.deleteCard(id),
     onSuccess: () => client.invalidateQueries({ queryKey: ['profile', 'cards'] }),
+  });
+}
+
+export function useUpgradeRole() {
+  return useMutation({
+    mutationFn: (userId: string) => accountDataService.upgradeToBuyerAndSeller(userId),
+  });
+}
+
+export function useSecurityQuestions() {
+  const options = useQuery({
+    queryKey: ['content', 'security-questions'],
+    queryFn: () => accountDataService.listSecurityQuestions(),
+    staleTime: 60 * 60 * 1000,
+  });
+  const mine = useQuery({
+    queryKey: ['account', 'security-questions'],
+    queryFn: () => accountDataService.getMySecurityQuestions(),
+  });
+  return {
+    options: options.data ?? [],
+    chosen: mine.data ?? [],
+    isLoading: options.isLoading || mine.isLoading,
+    error: options.error || mine.error ? toUserMessage(options.error ?? mine.error) : null,
+  };
+}
+
+export function useSaveSecurityQuestions() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (items: SecurityQuestionAnswer[]) =>
+      accountDataService.saveSecurityQuestions(items),
+    onSuccess: () => client.invalidateQueries({ queryKey: ['account', 'security-questions'] }),
   });
 }

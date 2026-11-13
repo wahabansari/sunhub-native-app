@@ -20,6 +20,7 @@ const PRODUCT_LIST_FIELDS = [
 
 export const PRODUCT_DETAIL_FIELDS = [
   ...PRODUCT_LIST_FIELDS,
+  'owner_id',
   'description',
   'condition',
   'category_id',

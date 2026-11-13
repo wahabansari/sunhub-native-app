@@ -1,17 +1,18 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { InfoCard, StatusChip } from '@/components/account/account-parts';
+import { InfoCard, MenuRow, StatusChip } from '@/components/account/account-parts';
 import { useToast } from '@/components/feedback/toast';
 import { FormBanner } from '@/components/forms/form-banner';
 import { SubmitButton } from '@/components/forms/submit-button';
 import { TextField } from '@/components/forms/text-field';
 import { toUserMessage } from '@/errors';
-import { useChangePassword } from '@/hooks/use-account-data';
+import { useChangePassword, useUpgradeRole } from '@/hooks/use-account-data';
 import { useAuth } from '@/hooks/use-auth';
+import { isCustomer, isSeller, roleLabel } from '@/utils/roles';
 import { isNonEmpty } from '@/utils/validation';
-import { roleLabel } from '@/utils/roles';
 import { hasFormErrors, validateResetPasswordForm } from '@/validation/auth';
 
 import { AccountPage } from './account-page';
@@ -92,12 +93,57 @@ function PasswordForm() {
   );
 }
 
-/** Profile summary and password change, for every role. */
+/**
+ * Adds the missing buyer or seller role. The account must sign in again afterwards so the new role
+ * is part of its session.
+ */
+function AccountTypeCard({ userId, selling }: { userId: string; selling: boolean }) {
+  const router = useRouter();
+  const toast = useToast();
+  const { signOut } = useAuth();
+  const upgrade = useUpgradeRole();
+  const [confirming, setConfirming] = useState(false);
+  const missing = selling ? 'buy' : 'sell';
+
+  const confirm = () =>
+    upgrade.mutate(userId, {
+      onSuccess: async () => {
+        toast.show('Your account can now buy and sell. Please sign in again.', 'info');
+        await signOut();
+        router.replace('/login');
+      },
+    });
+
+  return (
+    <InfoCard>
+      <Text className="font-poppins-semibold text-[15px] text-ink">
+        {selling ? 'Want to buy as well?' : 'Want to sell as well?'}
+      </Text>
+      <Text className="font-inter text-[13px] leading-[19px] text-muted">
+        {`Make this one account work for both buying and selling. You will be signed out and need to sign in again to ${missing}.`}
+      </Text>
+      {upgrade.error ? <FormBanner tone="error" message={toUserMessage(upgrade.error)} /> : null}
+      {confirming ? (
+        <View className="gap-[8px]">
+          <SubmitButton label="Yes, buy and sell" onPress={confirm} isLoading={upgrade.isPending} />
+          <SubmitButton label="Not now" variant="outline" onPress={() => setConfirming(false)} />
+        </View>
+      ) : (
+        <SubmitButton label="Switch to buyer and seller" onPress={() => setConfirming(true)} />
+      )}
+    </InfoCard>
+  );
+}
+
+/** Profile summary, account type, security questions and password change, for every role. */
 export function SettingsScreen() {
   const insets = useSafeAreaInsets();
+  const router = useRouter();
   const { state } = useAuth();
   const user = state.user;
   const name = [user?.firstName, user?.lastName].filter(Boolean).join(' ') || 'Sunhub member';
+  const roles = user?.roles ?? [];
+  const canUpgrade = Boolean(user?.id) && isSeller(roles) !== isCustomer(roles);
 
   return (
     <AccountPage title="Account settings">
@@ -112,6 +158,17 @@ export function SettingsScreen() {
             <Text className="font-inter text-[13.5px] text-muted">{user.email}</Text>
           ) : null}
           <StatusChip status="active" label={roleLabel(user?.roles ?? [])} />
+        </InfoCard>
+        {canUpgrade && user?.id ? (
+          <AccountTypeCard userId={user.id} selling={isSeller(roles)} />
+        ) : null}
+        <InfoCard>
+          <MenuRow
+            icon="shield"
+            label="Security questions"
+            hint="Used to confirm it is you for account recovery"
+            onPress={() => router.push('/account/security')}
+          />
         </InfoCard>
         <View className="gap-[12px]">
           <Text accessibilityRole="header" className="font-poppins-semibold text-[16px] text-ink">

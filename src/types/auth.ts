@@ -4,6 +4,8 @@ export interface SignInCredentials {
 }
 
 export interface AuthUser {
+  /** The account id, when the profile reports one. */
+  id?: string;
   email: string;
   firstName: string;
   lastName: string;
@@ -12,6 +14,7 @@ export interface AuthUser {
 }
 
 export interface AuthProfile {
+  id?: string;
   email: string;
   firstName: string;
   lastName: string;

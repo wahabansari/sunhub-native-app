@@ -1,8 +1,8 @@
+import { env } from '@/config/env';
 import { apiClient, brokerApiClient } from '@/services/api';
-import { EXTERNAL_ENDPOINTS } from '@/constants/api';
 import type { ApiEnvelope } from '@/types/api';
 
-const BLOG_API_URL = `${EXTERNAL_ENDPOINTS.blogPosts}?per_page=6&page=1&_embed`;
+const BLOG_API_URL = `${env.blogUrl}/wp-json/wp/v2/posts?per_page=6&page=1&_embed`;
 
 type RequestOptions = {
   /** Overrides the client default so one slow endpoint cannot hold a screen section hostage. */

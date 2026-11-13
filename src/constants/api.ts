@@ -195,7 +195,6 @@ export const API_ENDPOINTS = {
 
 export const EXTERNAL_ENDPOINTS = {
   googleProfile: 'https://www.googleapis.com/oauth2/v3/userinfo',
-  blogPosts: 'https://www.sunhub.com/blog/wp-json/wp/v2/posts',
   storeReviews: 'https://api.reviewsmaker.com/gmb/?placeid=ChIJQxy-wvv7MIgR80ZwZoOV6KY',
 } as const;
 

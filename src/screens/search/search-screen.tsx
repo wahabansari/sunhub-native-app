@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CATEGORY_ART } from '@/components/home/category-art';
 import { Icon } from '@/components/icons/icon';
 import { EmptyState, LoadingState } from '@/components/listing/empty-state';
+import { RemoteImage } from '@/components/media/remote-image';
 import { HOME_CATEGORIES } from '@/constants/home-content';
 import { useDealList } from '@/hooks/use-deal-list';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
@@ -27,16 +28,13 @@ function Thumb({ uri, label }: { uri?: string; label: string }) {
       className="h-12 w-12 items-center justify-center overflow-hidden rounded-[10px] bg-chip"
       style={{ isolation: 'isolate' }}
     >
-      {uri ? (
-        <Image
-          source={{ uri }}
-          style={{ width: 42, height: 42, mixBlendMode: 'multiply' }}
-          resizeMode="contain"
-          accessibilityLabel={label}
-        />
-      ) : (
-        <Icon name="sun" size={20} color={colors.border} />
-      )}
+      <RemoteImage
+        uri={uri}
+        label={label}
+        resizeMode="contain"
+        style={{ width: 42, height: 42, mixBlendMode: 'multiply' }}
+        iconSize={20}
+      />
     </View>
   );
 }

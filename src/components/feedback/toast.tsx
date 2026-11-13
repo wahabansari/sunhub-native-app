@@ -14,7 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icons/icon';
 
-type Tone = 'success' | 'error';
+type Tone = 'success' | 'error' | 'info';
 type Toast = { id: number; message: string; tone: Tone };
 
 const VISIBLE_MS = 2400;
@@ -31,7 +31,8 @@ export function useToast(): ToastApi {
 
 function ToastView({ toast }: { toast: Toast }) {
   const insets = useSafeAreaInsets();
-  const success = toast.tone === 'success';
+  const failed = toast.tone === 'error';
+  const background = failed ? 'bg-danger' : toast.tone === 'info' ? 'bg-send' : 'bg-ink';
 
   return (
     <View
@@ -45,10 +46,10 @@ function ToastView({ toast }: { toast: Toast }) {
         accessibilityRole="alert"
         accessibilityLiveRegion="polite"
         className={`max-w-full flex-row items-center gap-[8px] rounded-full px-[16px] py-[11px] ${
-          success ? 'bg-ink' : 'bg-danger'
+          background
         }`}
       >
-        <Icon name={success ? 'check' : 'close'} size={16} color="#FFFFFF" strokeWidth={2.6} />
+        <Icon name={failed ? 'close' : 'check'} size={16} color="#FFFFFF" strokeWidth={2.6} />
         <Text className="shrink font-inter-medium text-[13.5px] text-white">{toast.message}</Text>
       </Animated.View>
     </View>

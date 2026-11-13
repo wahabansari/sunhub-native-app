@@ -4,6 +4,7 @@ import { Pressable, Text, View } from 'react-native';
 
 import { AuthLink } from '@/components/auth/auth-link';
 import { AuthScaffold } from '@/components/auth/auth-scaffold';
+import { useToast } from '@/components/feedback/toast';
 import { FormBanner } from '@/components/forms/form-banner';
 import { SubmitButton } from '@/components/forms/submit-button';
 import { TextField, type TextFieldHandle } from '@/components/forms/text-field';
@@ -16,6 +17,7 @@ import { hasFormErrors, validateSignInForm, type SignInFormErrors } from '@/vali
 
 export function LoginScreen() {
   const goBack = useGoBack();
+  const toast = useToast();
   const { state, signIn, clearError } = useAuth();
   const { destination, goTo } = useAuthRedirect();
   const params = useLocalSearchParams<{ reset?: string; email?: string }>();
@@ -38,7 +40,8 @@ export function LoginScreen() {
     setErrors(found);
     setResent(false);
     if (hasFormErrors(found)) return;
-    await signIn({ email: email.trim(), password });
+    const signedIn = await signIn({ email: email.trim(), password });
+    if (signedIn) toast.show('Signed in successfully', 'info');
   };
 
   const resendVerification = async () => {
@@ -106,7 +109,7 @@ export function LoginScreen() {
       </Pressable>
       {state.error ? (
         <FormBanner
-          tone={unverified ? 'info' : 'error'}
+          tone="info"
           message={state.error}
           action={
             unverified && email && password

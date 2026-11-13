@@ -50,3 +50,29 @@ export interface PasswordChange {
   next: string;
   confirmation: string;
 }
+
+export interface TrackedItem {
+  name: string;
+  brand?: string;
+  condition?: string;
+  qty: number;
+  status: string;
+  imageUrl?: string;
+  trackingNumber?: string;
+  /** An http(s) link to the carrier's tracking page, already validated. */
+  trackingUrl?: string;
+}
+
+/** What the public order-status lookup returns for one order number. */
+export interface TrackedOrder {
+  number: string;
+  date?: string;
+  items: TrackedItem[];
+}
+
+export interface SecurityQuestionAnswer {
+  question: string;
+  answer: string;
+}
+
+export const SECURITY_QUESTION_COUNT = 3;

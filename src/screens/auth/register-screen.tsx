@@ -9,6 +9,7 @@ import { CheckboxRow } from '@/components/forms/checkbox-row';
 import { FormBanner } from '@/components/forms/form-banner';
 import { SubmitButton } from '@/components/forms/submit-button';
 import { TextField } from '@/components/forms/text-field';
+import { WEB_ORIGIN } from '@/constants/info-pages';
 import { useAccountRequest } from '@/hooks/use-account-request';
 import { useAuth } from '@/hooks/use-auth';
 import { useAuthRedirect } from '@/hooks/use-auth-redirect';
@@ -23,7 +24,7 @@ import {
   type RegisterFormValues,
 } from '@/validation/auth';
 
-const TERMS_URL = 'https://www.sunhub.com/terms-of-use';
+const TERMS_URL = `${WEB_ORIGIN}/terms-of-use`;
 
 const EMPTY_FORM: RegisterFormValues = {
   role: 'customer',

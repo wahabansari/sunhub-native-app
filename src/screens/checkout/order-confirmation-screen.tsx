@@ -69,6 +69,16 @@ export function OrderConfirmationScreen() {
       ) : null}
       <View className="w-full pt-[8px]">
         <SubmitButton label="Continue shopping" onPress={() => router.replace('/products')} />
+
+        <View className="pt-[10px]">
+          <SubmitButton
+            label="Track an order"
+
+            variant="outline"
+
+            onPress={() => router.push('/order-status')}
+          />
+        </View>
       </View>
     </View>
   );

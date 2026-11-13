@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { EmptyState } from '@/components/listing/empty-state';
-import { ListingHeader } from '@/components/listing/listing-header';
+import { ListingHeader, type HeaderAction } from '@/components/listing/listing-header';
 import { useAuth } from '@/hooks/use-auth';
 import { useGoBack } from '@/hooks/use-go-back';
 import { isCustomer, isSeller } from '@/utils/roles';
@@ -12,11 +12,13 @@ type Props = {
   title: string;
   /** Limits the page to buyers or sellers; a signed-in user without that role sees a notice. */
   role?: 'buyer' | 'seller';
+  /** Extra buttons in the header. */
+  actions?: HeaderAction[];
   children: ReactNode;
 };
 
 /** Frame for every account page: header, sign-in check and the buyer/seller role check. */
-export function AccountPage({ title, role, children }: Props) {
+export function AccountPage({ title, role, actions, children }: Props) {
   const goBack = useGoBack();
   const { state } = useAuth();
 
@@ -27,7 +29,7 @@ export function AccountPage({ title, role, children }: Props) {
 
   return (
     <View className="flex-1 bg-white">
-      <ListingHeader title={title} onBack={goBack} />
+      <ListingHeader title={title} onBack={goBack} actions={actions} />
       {state.status === 'initializing' ? null : allowed ? (
         children
       ) : (

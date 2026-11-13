@@ -1,7 +1,7 @@
 import { ACTIVE_PROFILE_STATUS } from '@/constants/app';
 import { AppError } from '@/errors/app-error';
 import type { AuthProfile, AuthUser, LoginResult } from '@/types/auth';
-import { asNonEmptyString, asStringArray, isRecord } from '@/utils/guards';
+import { asNonEmptyString, asStringArray, isRecord, isSuccessStatus } from '@/utils/guards';
 
 function invalidResponse(message: string): AppError {
   return new AppError('AUTH_INVALID_RESPONSE', message, {
@@ -36,7 +36,7 @@ export function parseLoginResponse(payload: unknown): LoginResult {
     throw invalidResponse('Login response was not an object');
   }
 
-  if (payload.status !== true) {
+  if (!isSuccessStatus(payload.status)) {
     rejected(payload, 'Unable to sign in. Check your email and password.');
   }
 
@@ -64,7 +64,7 @@ export function parseProfileResponse(payload: unknown): AuthProfile {
     throw invalidResponse('Profile response was not an object');
   }
 
-  if (payload.status !== true) {
+  if (!isSuccessStatus(payload.status)) {
     rejected(payload, 'Unable to load your profile.');
   }
 
@@ -80,7 +80,12 @@ export function parseProfileResponse(payload: unknown): AuthProfile {
     throw invalidResponse('Profile response did not include a status');
   }
 
+  const rawId = data.id;
+  const id =
+    typeof rawId === 'number' && Number.isFinite(rawId) ? String(rawId) : asNonEmptyString(rawId);
+
   return {
+    id: id ?? undefined,
     profileStatus,
     email: asNonEmptyString(data.email) ?? '',
     firstName: asNonEmptyString(data.firstname) ?? asNonEmptyString(data.first_name) ?? '',
@@ -95,6 +100,7 @@ export function isActiveProfile(status: string): boolean {
 
 export function makeAuthUser(profile: AuthProfile, roles: string[]): AuthUser {
   return {
+    id: profile.id,
     email: profile.email,
     firstName: profile.firstName,
     lastName: profile.lastName,

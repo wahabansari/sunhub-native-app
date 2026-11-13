@@ -12,7 +12,7 @@ import { EmptyState, LoadingState } from '@/components/listing/empty-state';
 import { ListingHeader } from '@/components/listing/listing-header';
 import { useDealDetail } from '@/hooks/use-deal-detail';
 import { useGoBack } from '@/hooks/use-go-back';
-import { useRequireAuth } from '@/hooks/use-require-auth';
+import { useStartChat } from '@/hooks/use-trader';
 import { colors } from '@/theme/tokens';
 import type { DealDetail } from '@/types/listing';
 import { formatMoney, formatPerWatt } from '@/utils/home-format';
@@ -36,7 +36,7 @@ function Fact({ label, value }: { label: string; value?: string }) {
 }
 
 function DealBody({ deal }: { deal: DealDetail }) {
-  const requireAuth = useRequireAuth();
+  const chat = useStartChat();
   const money = (value: number) => (deal.perWatt ? formatPerWatt(value) : formatMoney(value));
   const pills = [
     { label: 'NEGOTIABLE', tone: 'orange' as const },
@@ -138,7 +138,7 @@ function DealBody({ deal }: { deal: DealDetail }) {
       </ScrollView>
       <BottomBar>
         <Pressable
-          onPress={() => requireAuth('Chat')}
+          onPress={() => chat.start(deal.id)}
           accessibilityRole="button"
           accessibilityLabel="Chat now"
           className="h-[46px] w-[46px] items-center justify-center rounded-full border border-[#D1D5DB] bg-white active:bg-chip"
@@ -146,7 +146,7 @@ function DealBody({ deal }: { deal: DealDetail }) {
           <Icon name="chat" size={20} color={colors.ink} />
         </Pressable>
         <Pressable
-          onPress={() => requireAuth('Offers')}
+          onPress={() => chat.start(deal.id)}
           accessibilityRole="button"
           className="h-[46px] flex-1 items-center justify-center rounded-full bg-primary active:bg-primary-pressed"
         >

@@ -58,8 +58,13 @@ export function mapProductDetail(row: RecordValue): ProductDetail | null {
   const age = numberValue(row.age, 0);
   const weight = numberValue(row.weight, 0);
 
+  const ownerId =
+    stringValue(row.owner_id) ||
+    (numberValue(row.owner_id) ? String(numberValue(row.owner_id)) : '');
+
   return {
     id: base.id,
+    ownerId: ownerId || undefined,
     name: base.name,
     brand: base.brand || undefined,
     category: base.category || undefined,

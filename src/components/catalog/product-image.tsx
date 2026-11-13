@@ -1,10 +1,8 @@
-import { Image, View } from 'react-native';
+import { View } from 'react-native';
 
-import { Icon } from '@/components/icons/icon';
-import { colors } from '@/theme/tokens';
+import { RemoteImage } from '@/components/media/remote-image';
 
-const PLAIN_STYLE = { width: '100%', height: '100%' } as const;
-const BLEND_STYLE = { ...PLAIN_STYLE, mixBlendMode: 'multiply' } as const;
+const BLEND_STYLE = { mixBlendMode: 'multiply' } as const;
 
 type Props = {
   uri?: string;
@@ -29,18 +27,13 @@ export function ProductImage({ uri, label, inset, fallbackSize = 36, blend = tru
 
   return (
     <View className="absolute inset-0 items-center justify-center" style={padding}>
-      {uri ? (
-        <Image
-          source={{ uri }}
-          style={blend ? BLEND_STYLE : PLAIN_STYLE}
-          resizeMode="contain"
-          resizeMethod="resize"
-          fadeDuration={150}
-          accessibilityLabel={label}
-        />
-      ) : (
-        <Icon name="sun" size={fallbackSize} color={colors.border} />
-      )}
+      <RemoteImage
+        uri={uri}
+        label={label}
+        resizeMode="contain"
+        style={blend ? BLEND_STYLE : undefined}
+        iconSize={fallbackSize}
+      />
     </View>
   );
 }

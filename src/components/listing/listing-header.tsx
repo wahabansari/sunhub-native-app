@@ -12,6 +12,8 @@ export type HeaderAction = {
   onPress: () => void;
   /** Count shown on the button; hidden at zero. */
   badge?: number;
+  /** Icon colour; defaults to the ink colour. */
+  color?: string;
 };
 
 type Props = {
@@ -59,7 +61,7 @@ export function ListingHeader({ title, onBack, actions = [] }: Props) {
             accessibilityLabel={action.label}
             className="h-10 w-10 items-center justify-center rounded-full active:bg-chip"
           >
-            <Icon name={action.icon} size={22} color={colors.ink} />
+            <Icon name={action.icon} size={22} color={action.color ?? colors.ink} />
             {action.badge ? (
               <View className="absolute right-[2px] top-[3px] h-[16px] min-w-[16px] items-center justify-center rounded-full bg-primary px-[4px]">
                 <Text className="font-inter-bold text-[10px] leading-[14px] text-white">

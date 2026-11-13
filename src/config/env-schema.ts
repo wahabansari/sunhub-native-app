@@ -1,6 +1,6 @@
 import type { LogLevel } from '@/services/logging/logger';
 
-export const APP_ENVIRONMENTS = ['development', 'staging', 'production'] as const;
+export const APP_ENVIRONMENTS = ['development', 'qas', 'staging', 'production'] as const;
 
 export type AppEnv = (typeof APP_ENVIRONMENTS)[number];
 
@@ -13,6 +13,10 @@ export interface EnvSource {
   apiBaseUrl?: string;
   brokerApiBaseUrl?: string;
   mediaBaseUrl?: string;
+  /** The Sunhub website this environment pairs with (legal pages, Stripe return page). */
+  domainUrl?: string;
+  /** The WordPress blog the home articles come from. */
+  blogUrl?: string;
   apiVersion?: string;
   requestTimeoutMs?: string;
   logLevel?: string;
@@ -25,6 +29,10 @@ export interface AppEnvConfig {
   apiBaseUrl: string;
   brokerApiBaseUrl: string;
   mediaBaseUrl: string;
+  /** Website origin without a trailing slash, e.g. `https://qas.sunhub.com`. */
+  domainUrl: string;
+  /** Blog address without a trailing slash, e.g. `https://qas.sunhub.com/blog`. */
+  blogUrl: string;
   apiVersion: string;
   requestTimeoutMs: number;
   logLevel: LogLevel;
@@ -87,6 +95,24 @@ function parseMediaBaseUrl(value: string | undefined): string {
   return normalized.replace(/\/+$/, '');
 }
 
+const DEFAULT_DOMAIN_URL = 'https://www.sunhub.com';
+
+function parseDomainUrl(value: string | undefined): string {
+  const normalized = (value?.trim() || DEFAULT_DOMAIN_URL).replace(/\/+$/, '');
+  if (!/^https:\/\//i.test(normalized)) {
+    throw new ConfigError('EXPO_PUBLIC_DOMAIN_URL must start with https://.');
+  }
+  return normalized;
+}
+
+function parseBlogUrl(value: string | undefined, domainUrl: string): string {
+  const normalized = (value?.trim() || `${domainUrl}/blog`).replace(/\/+$/, '');
+  if (!/^https:\/\//i.test(normalized)) {
+    throw new ConfigError('EXPO_PUBLIC_BLOG_URL must start with https://.');
+  }
+  return normalized;
+}
+
 function parseApiVersion(value: string | undefined): string {
   const normalized = (value ?? '/v1').trim().replace(/^\/+|\/+$/g, '');
   return normalized ? `/${normalized}` : '/v1';
@@ -138,6 +164,7 @@ function parseLogLevel(value: string | undefined): LogLevel {
 
 export function parseEnv(source: EnvSource): AppEnvConfig {
   const appEnv = parseAppEnv(source.appEnv);
+  const domainUrl = parseDomainUrl(source.domainUrl);
 
   return {
     appEnv,
@@ -145,6 +172,8 @@ export function parseEnv(source: EnvSource): AppEnvConfig {
     apiBaseUrl: parseApiBaseUrl(source.apiBaseUrl),
     brokerApiBaseUrl: parseOptionalApiBaseUrl(source.brokerApiBaseUrl),
     mediaBaseUrl: parseMediaBaseUrl(source.mediaBaseUrl),
+    domainUrl,
+    blogUrl: parseBlogUrl(source.blogUrl, domainUrl),
     apiVersion: parseApiVersion(source.apiVersion),
     requestTimeoutMs: parseTimeout(source.requestTimeoutMs),
     logLevel: parseLogLevel(source.logLevel),

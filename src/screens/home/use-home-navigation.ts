@@ -3,13 +3,15 @@ import { useMemo } from 'react';
 import { Linking } from 'react-native';
 
 import { showComingSoon } from '@/components/feedback/notices';
+import { env } from '@/config/env';
 import { useAuth } from '@/hooks/use-auth';
 import { useAddToCart } from '@/hooks/use-cart';
-import { useRequireAuth } from '@/hooks/use-require-auth';
+import { useStartChat } from '@/hooks/use-trader';
+import { openSunhubPage } from '@/utils/web-pages';
 import type { QUICK_ACTIONS } from '@/constants/home-content';
 import type { HomeArticle, HomeBrand, HomeCategory, HomeDeal, HomeProduct } from '@/types/home';
 
-const BLOG_URL = 'https://www.sunhub.com/blog';
+const BLOG_URL = env.blogUrl;
 
 type QuickActionId = (typeof QUICK_ACTIONS)[number]['id'];
 
@@ -20,7 +22,7 @@ function openExternal(url: string): void {
 /** Every tappable element on the home screen resolves to a route (or an explicit notice) here. */
 export function useHomeNavigation(scrollToPickup: () => void) {
   const router = useRouter();
-  const requireAuth = useRequireAuth();
+  const chatStarter = useStartChat();
   const { add } = useAddToCart();
   const { state } = useAuth();
   const isSignedIn = state.status === 'authenticated';
@@ -31,6 +33,10 @@ export function useHomeNavigation(scrollToPickup: () => void) {
       openShop: () => router.push('/shop'),
       openDeals: () => router.push('/deals'),
       openProducts: () => router.push('/products'),
+      openBrands: () => router.push('/brands'),
+      openInfo: () => router.push('/info'),
+      joinSunhub: () => router.push('/register'),
+      openWebPage: (path: string) => void openSunhubPage(path),
       openDeal: (deal: HomeDeal) => router.push(`/deals/${deal.id}`),
       openProduct: (product: HomeProduct) => router.push(`/products/${product.id}`),
       openCategory: (category: HomeCategory) =>
@@ -47,12 +53,12 @@ export function useHomeNavigation(scrollToPickup: () => void) {
         else showComingSoon('Calculators');
       },
       openProfile: () => router.push(isSignedIn ? '/account' : '/login'),
-      chat: () => requireAuth('Chat'),
+      chat: (deal: HomeDeal) => chatStarter.start(deal.id),
       openCart: () => router.push('/cart'),
       addToCart: (product: HomeProduct) =>
         add(product.id, product.moq ?? 1, { moq: product.moq, stock: product.stock }),
       comingSoon: showComingSoon,
     }),
-    [add, isSignedIn, router, requireAuth, scrollToPickup],
+    [add, chatStarter, isSignedIn, router, scrollToPickup],
   );
 }

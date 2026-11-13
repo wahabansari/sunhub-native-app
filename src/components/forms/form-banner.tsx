@@ -10,7 +10,7 @@ type Props = {
 
 const TONE_CLASSES: Record<Tone, { box: string; text: string }> = {
   error: { box: 'border-[#FECACA] bg-[#FEF2F2]', text: 'text-danger' },
-  info: { box: 'border-[#FDE2C4] bg-primary-light', text: 'text-ink' },
+  info: { box: 'border-[#BFDBFE] bg-[#EFF6FF]', text: 'text-[#1D4ED8]' },
   success: { box: 'border-[#BBF7D0] bg-[#F0FDF4]', text: 'text-success-ink' },
 };
 

@@ -4,16 +4,18 @@
 
 Copy `.env.example` to `.env.local` for local development.
 
-| Variable                             | Required | Default       | Purpose                                                                                                                                       |
-| ------------------------------------ | -------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `EXPO_PUBLIC_APP_ENV`                | No       | `development` | `development`, `staging`, or `production`                                                                                                     |
-| `EXPO_PUBLIC_API_BASE_URL`           | Yes      | none          | API origin, with or without trailing slash                                                                                                    |
-| `EXPO_PUBLIC_BROKER_API_BASE_URL`    | No       | empty         | Broker/listing API origin; homepage deals degrade gracefully when absent                                                                      |
-| `EXPO_PUBLIC_MEDIA_BASE_URL`         | No       | Sunhub media  | Base URL used to resolve product and deal image paths                                                                                         |
-| `EXPO_PUBLIC_API_VERSION`            | No       | `/v1`         | Version path segment                                                                                                                          |
-| `EXPO_PUBLIC_REQUEST_TIMEOUT_MS`     | No       | `60000`       | Request timeout, 1–300000 ms                                                                                                                  |
-| `EXPO_PUBLIC_LOG_LEVEL`              | No       | `warn`        | `debug`, `info`, `warn`, `error`, or `silent`                                                                                                 |
-| `EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY` | No       | empty         | Stripe publishable key (`pk_test_…`/`pk_live_…`) for card entry. A secret key is rejected at startup. Without it, card payments are disabled. |
+| Variable                             | Required | Default                  | Purpose                                                                                                                                         |
+| ------------------------------------ | -------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `EXPO_PUBLIC_APP_ENV`                | No       | `development`            | `development`, `qas`, `staging`, or `production`                                                                                                |
+| `EXPO_PUBLIC_API_BASE_URL`           | Yes      | none                     | API origin, with or without trailing slash                                                                                                      |
+| `EXPO_PUBLIC_BROKER_API_BASE_URL`    | No       | empty                    | Broker/listing API origin; homepage deals degrade gracefully when absent                                                                        |
+| `EXPO_PUBLIC_MEDIA_BASE_URL`         | No       | Sunhub media             | Base URL used to resolve product and deal image paths                                                                                           |
+| `EXPO_PUBLIC_DOMAIN_URL`             | No       | `https://www.sunhub.com` | The website of the same environment: legal pages open there, and Stripe sends sellers back to it after onboarding. `https` only.                |
+| `EXPO_PUBLIC_BLOG_URL`               | No       | `<domain>/blog`          | WordPress blog the home articles are read from (`<blog>/wp-json/wp/v2/posts`). `https` only. Home falls back to bundled articles if it is down. |
+| `EXPO_PUBLIC_API_VERSION`            | No       | `/v1`                    | Version path segment                                                                                                                            |
+| `EXPO_PUBLIC_REQUEST_TIMEOUT_MS`     | No       | `60000`                  | Request timeout, 1–300000 ms                                                                                                                    |
+| `EXPO_PUBLIC_LOG_LEVEL`              | No       | `warn`                   | `debug`, `info`, `warn`, `error`, or `silent`                                                                                                   |
+| `EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY` | No       | empty                    | Stripe publishable key (`pk_test_…`/`pk_live_…`) for card entry. A secret key is rejected at startup. Without it, card payments are disabled.   |
 
 Example:
 
@@ -26,6 +28,13 @@ EXPO_PUBLIC_API_VERSION=/v1
 EXPO_PUBLIC_REQUEST_TIMEOUT_MS=60000
 EXPO_PUBLIC_LOG_LEVEL=warn
 ```
+
+## QAS (test) hosts
+
+`.env.local` points every address at QAS: `api.qas.sunhub.com`, `broker-api.qas.sunhub.com/api`,
+`media.qas.sunhub.com` (product, deal and brand pictures) and the website `qas.sunhub.com`
+(`www.qas.sunhub.com` has no DNS record). It also keeps the web app's other settings (admin URL, broker
+socket URL, Google, Facebook, Maps, Calendly) so they are not lost; the app does not read those yet.
 
 ## These values are public
 

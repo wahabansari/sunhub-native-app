@@ -1,13 +1,16 @@
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { InfoCard, StatusChip } from '@/components/account/account-parts';
 import { PagedList } from '@/components/account/paged-list';
 import { ProductImage } from '@/components/catalog/product-image';
 import { useMyListings } from '@/hooks/use-account-data';
+import { useSetProductActive } from '@/hooks/use-seller';
 import type { SellerListing } from '@/types/account';
 import { formatMoney } from '@/utils/home-format';
 
 function ListingCard({ listing }: { listing: SellerListing }) {
+  const setActive = useSetProductActive();
+
   return (
     <InfoCard>
       <View className="flex-row gap-[12px]">
@@ -40,6 +43,17 @@ function ListingCard({ listing }: { listing: SellerListing }) {
           </View>
         </View>
       </View>
+      <Pressable
+        onPress={() => setActive.mutate({ uuid: listing.uuid, active: !listing.isActive })}
+        disabled={setActive.isPending}
+        hitSlop={8}
+        accessibilityRole="button"
+        className="self-start"
+      >
+        <Text className="font-poppins-semibold text-[13px] text-primary">
+          {setActive.isPending ? 'Updating…' : listing.isActive ? 'Deactivate' : 'Activate'}
+        </Text>
+      </Pressable>
     </InfoCard>
   );
 }

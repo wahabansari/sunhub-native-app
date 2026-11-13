@@ -4,6 +4,8 @@ import { toErrorCode, toUserMessage } from '@/errors';
 import type { AuthService, SignInCredentials } from '@/types/auth';
 
 import { AuthContext } from './auth-context';
+import { onSessionExpired } from '@/services/auth/session-events';
+
 import { authReducer, initialAuthState } from './auth-reducer';
 
 export interface AuthProviderProps {
@@ -34,6 +36,18 @@ export function AuthProvider({ service, children }: AuthProviderProps) {
       cancelled = true;
     };
   }, [service]);
+
+  useEffect(
+    () =>
+      onSessionExpired(() => {
+        // Only an account that is signed in can have an expired session.
+        void service
+          .signOut()
+          .catch(() => undefined)
+          .finally(() => dispatch({ type: 'SIGN_OUT_SUCCEEDED' }));
+      }),
+    [service],
+  );
 
   const signIn = useCallback(
     async (credentials: SignInCredentials): Promise<boolean> => {

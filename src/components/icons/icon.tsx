@@ -86,9 +86,26 @@ const ICONS = {
     paths: ['M9 8h.01M15 8h.01M9 12h.01M15 12h.01M10 21v-4h4v4'],
     rects: [[5, 3, 14, 18, 1.5]],
   },
+  heart: {
+    paths: [
+      'M12 21s-7.5-4.6-9.3-9.2C1.5 8.3 3.7 5 7 5c2 0 3.4 1 5 3 1.6-2 3-3 5-3 3.3 0 5.5 3.3 4.3 6.8C19.5 16.4 12 21 12 21z',
+    ],
+  },
+  heartFilled: {
+    paths: [
+      'M12 21s-7.5-4.6-9.3-9.2C1.5 8.3 3.7 5 7 5c2 0 3.4 1 5 3 1.6-2 3-3 5-3 3.3 0 5.5 3.3 4.3 6.8C19.5 16.4 12 21 12 21z',
+    ],
+    filled: true,
+  },
   star: {
     paths: ['M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z'],
     filled: true,
+  },
+  /** A picture frame with a slash: shown where a photo is missing or could not load. */
+  imageOff: {
+    paths: ['M3 16l5-5 3 3M14 11l1-1 6 6M3 3l18 18'],
+    circles: [[8.5, 8, 1.4]],
+    rects: [[3, 4, 18, 16, 3]],
   },
 } as const satisfies Record<string, IconDef>;
 

@@ -62,6 +62,18 @@ export function AccountHubScreen() {
         {isCustomer(roles) ? (
           <Group title="Buying">
             <MenuRow
+              icon="heart"
+              label="Wishlist"
+              hint="Products you saved"
+              onPress={() => router.push('/account/wishlist')}
+            />
+            <MenuRow
+              icon="chat"
+              label="Trader deals"
+              hint="Your bids, offers and chats"
+              onPress={() => router.push('/account/trader')}
+            />
+            <MenuRow
               icon="cart"
               label="My purchases"
               hint="Orders you have placed"
@@ -73,10 +85,28 @@ export function AccountHubScreen() {
         {isSeller(roles) ? (
           <Group title="Selling">
             <MenuRow
+              icon="trend"
+              label="Sales snapshot"
+              hint="Your store at a glance"
+              onPress={() => router.push('/account/snapshot')}
+            />
+            <MenuRow
               icon="layers"
               label="My listings"
               hint="Products you sell"
               onPress={() => router.push('/account/listings')}
+            />
+            <MenuRow
+              icon="chat"
+              label="Offers received"
+              hint="Buyers bidding on your deals"
+              onPress={() => router.push('/account/offers')}
+            />
+            <MenuRow
+              icon="doc"
+              label="Trader listings"
+              hint="Your negotiable deals"
+              onPress={() => router.push('/account/deals')}
             />
             <MenuRow
               icon="trend"
@@ -84,10 +114,58 @@ export function AccountHubScreen() {
               hint="Orders from your buyers"
               onPress={() => router.push('/account/sales')}
             />
+            <MenuRow
+              icon="building"
+              label="Business profile"
+              hint="Business address and payouts with Stripe"
+              onPress={() => router.push('/account/payouts')}
+            />
+            <MenuRow
+              icon="pin"
+              label="Fulfillment services"
+              hint="Custom order partners and their locations"
+              onPress={() => router.push('/account/resellers')}
+            />
+            {user?.id ? (
+              <MenuRow
+                icon="sun"
+                label="My storefront"
+                hint="Your public page and projects"
+                onPress={() =>
+                  router.push({
+                    pathname: '/storefront/[sellerId]',
+                    params: { sellerId: user.id ?? '' },
+                  })
+                }
+              />
+            ) : null}
+            <MenuRow
+              icon="plus"
+              label="Add a project"
+              hint="Show off finished work on your storefront"
+              onPress={() =>
+                router.push({
+                  pathname: '/account/projects/[projectId]',
+                  params: { projectId: 'new' },
+                })
+              }
+            />
           </Group>
         ) : null}
 
         <Group title="Account">
+          <MenuRow
+            icon="doc"
+            label="Track an order"
+            hint="Status and shipment tracking"
+            onPress={() => router.push('/order-status')}
+          />
+          <MenuRow
+            icon="chat"
+            label="Help & information"
+            hint="FAQ, contact, legal"
+            onPress={() => router.push('/info')}
+          />
           <MenuRow
             icon="user"
             label="Account settings"
@@ -106,7 +184,9 @@ export function AccountHubScreen() {
         <SubmitButton
           label="Sign out"
           variant="outline"
-          onPress={() => void signOut()}
+          onPress={() => {
+            void signOut().then(() => router.replace('/'));
+          }}
           isLoading={state.isSubmitting}
         />
       </ScrollView>

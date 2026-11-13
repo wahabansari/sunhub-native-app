@@ -1,5 +1,5 @@
 import { API_ENDPOINTS } from '@/constants/api';
-import type { HomeProduct } from '@/types/home';
+import type { HomeBrand, HomeProduct } from '@/types/home';
 import type {
   BrandOption,
   FilterOption,
@@ -10,6 +10,7 @@ import type {
 
 import {
   isRecord,
+  normalizeBrand,
   normalizeProduct,
   numberValue,
   pageInfo,
@@ -63,6 +64,18 @@ export async function listBrands(): Promise<BrandOption[]> {
   return rowsFrom(payload)
     .filter((row) => isRecord(row) && numberValue(row.id, 0) > 0 && stringValue(row.name))
     .map((row) => ({ id: numberValue(row.id), name: stringValue(row.name) }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** Every brand with its logo, for the brands page. */
+export async function listBrandCards(): Promise<HomeBrand[]> {
+  const payload = await requestMainRaw(API_ENDPOINTS.catalog.brandsSearch, {
+    fields: ['id', 'name', 'status', 'logo'],
+    limit: BRAND_LIMIT,
+  });
+  return rowsFrom(payload)
+    .map(normalizeBrand)
+    .filter((brand) => brand.name !== 'Brand')
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 

@@ -1,4 +1,5 @@
-import { Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Pressable, Text, View } from 'react-native';
 
 import { InfoCard, StatusChip } from '@/components/account/account-parts';
 import { PagedList } from '@/components/account/paged-list';
@@ -10,6 +11,7 @@ import { formatMoney } from '@/utils/home-format';
 const VISIBLE_LINES = 2;
 
 function OrderCard({ order }: { order: OrderSummary }) {
+  const router = useRouter();
   const extra = order.lines.length - VISIBLE_LINES;
 
   return (
@@ -33,6 +35,18 @@ function OrderCard({ order }: { order: OrderSummary }) {
         </Text>
       ))}
       {extra > 0 ? <Text className="font-inter text-[12px] text-muted">+ {extra} more</Text> : null}
+      {order.number ? (
+        <Pressable
+          onPress={() =>
+            router.push({ pathname: '/order-status', params: { number: order.number } })
+          }
+          hitSlop={8}
+          accessibilityRole="button"
+          className="self-start"
+        >
+          <Text className="font-poppins-semibold text-[13px] text-primary">Track order</Text>
+        </Pressable>
+      ) : null}
       <View className="flex-row items-baseline justify-between pt-[4px]">
         <Text className="font-inter text-[12px] text-muted">Total</Text>
         <Text className="font-inter-bold text-[16px] text-ink">{formatMoney(order.total)}</Text>

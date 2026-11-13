@@ -1,8 +1,7 @@
-import { Image, ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 
-import { Icon } from '@/components/icons/icon';
+import { RemoteImage } from '@/components/media/remote-image';
 import { PressableScale } from '@/components/motion/pressable-scale';
-import { colors } from '@/theme/tokens';
 import type { SectionState } from '@/hooks/use-home-sections';
 import type { HomeArticle } from '@/types/home';
 
@@ -37,16 +36,7 @@ export function ArticlesSection({ state, onSelect, onGoToBlog }: Props) {
               contentClassName="gap-[10px]"
             >
               <View className="h-[150px] items-center justify-center overflow-hidden rounded-[16px] bg-chip">
-                {article.imageUrl ? (
-                  <Image
-                    source={{ uri: article.imageUrl }}
-                    className="h-full w-full"
-                    resizeMode="cover"
-                    accessibilityLabel={article.title}
-                  />
-                ) : (
-                  <Icon name="sun" size={40} color={colors.border} />
-                )}
+                <RemoteImage uri={article.imageUrl} label={article.title} iconSize={40} />
               </View>
               <Text
                 className="font-poppins-semibold text-[14px] leading-[19px] text-ink"

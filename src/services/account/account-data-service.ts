@@ -1,9 +1,10 @@
-import { API_ENDPOINTS } from '@/constants/api';
+import { API_ENDPOINTS, AUTH_ENDPOINTS } from '@/constants/api';
 import { AppError, isAppError } from '@/errors/app-error';
 import type { ApiClient, ApiRequestOptions } from '@/services/api/api-client';
 import type { SessionStorage } from '@/services/storage/session-storage';
 import type {
   AccountPage,
+  SecurityQuestionAnswer,
   OrderSummary,
   PasswordChange,
   SellerListing,
@@ -44,6 +45,13 @@ export interface AccountDataService {
   changePassword(input: PasswordChange): Promise<void>;
   deleteAddress(id: string): Promise<void>;
   deleteCard(id: string): Promise<void>;
+  /** Adds the other role to this account; the buyer must sign in again afterwards. */
+  upgradeToBuyerAndSeller(userId: string): Promise<void>;
+  /** Every question a buyer may choose from. Public. */
+  listSecurityQuestions(): Promise<string[]>;
+  /** The questions already chosen (answers are never shown). */
+  getMySecurityQuestions(): Promise<string[]>;
+  saveSecurityQuestions(items: SecurityQuestionAnswer[]): Promise<void>;
 }
 
 export interface AccountDataServiceDependencies {
@@ -52,6 +60,28 @@ export interface AccountDataServiceDependencies {
 }
 
 const ID_PATTERN = /^[A-Za-z0-9_-]{1,40}$/;
+const SECURITY_QUESTIONS_PATH = '/client/security-questions';
+const MY_SECURITY_QUESTIONS_PATH = '/client/my-profile/security-questions';
+
+/** Question lists arrive as plain strings or as objects holding the text. */
+export function readQuestions(value: unknown): string[] {
+  const rows = Array.isArray(value)
+    ? value
+    : value && typeof value === 'object'
+      ? Object.values(value)
+      : [];
+  return rows
+    .map((row) => {
+      if (typeof row === 'string') return row.trim();
+      if (row && typeof row === 'object') {
+        const record = row as Record<string, unknown>;
+        const text = record.question ?? record.name ?? record.title;
+        return typeof text === 'string' ? text.trim() : '';
+      }
+      return '';
+    })
+    .filter(Boolean);
+}
 
 export function createAccountDataService({
   api,
@@ -141,6 +171,51 @@ export function createAccountDataService({
       await send(
         { method: 'DELETE', path: API_ENDPOINTS.account.updateAddress.replace(':id', id) },
         'That address could not be removed.',
+      );
+    },
+
+    async upgradeToBuyerAndSeller(userId) {
+      assertId(userId);
+      await send(
+        {
+          method: 'POST',
+          path: API_ENDPOINTS.account.changeRole,
+          body: { roles: ['seller', 'customer'], user: userId },
+        },
+        'Your account type could not be changed.',
+      );
+    },
+
+    async listSecurityQuestions() {
+      const payload = await api.request<{ data?: unknown }>({ path: SECURITY_QUESTIONS_PATH });
+      return readQuestions(payload?.data);
+    },
+
+    async getMySecurityQuestions() {
+      const payload = await send<{ data?: { security_questions?: unknown } }>(
+        { path: AUTH_ENDPOINTS.profile },
+        'Your security questions could not be loaded.',
+      );
+      return readQuestions(payload?.data?.security_questions);
+    },
+
+    async saveSecurityQuestions(items) {
+      const cleaned = items.map((item) => ({
+        question: item.question.trim(),
+        answer: item.answer.trim(),
+      }));
+      if (cleaned.length !== 3 || cleaned.some((item) => !item.question || !item.answer)) {
+        throw new AppError('ACCOUNT_REQUEST_FAILED', 'Incomplete security questions', {
+          userMessage: 'Choose three questions and answer each one.',
+        });
+      }
+      await send(
+        {
+          method: 'PUT',
+          path: MY_SECURITY_QUESTIONS_PATH,
+          body: { security_questions: JSON.stringify(cleaned) },
+        },
+        'Your security questions could not be saved.',
       );
     },
 

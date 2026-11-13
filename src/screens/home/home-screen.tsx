@@ -9,6 +9,7 @@ import { BuyDirectSection } from '@/components/home/buy-direct-section';
 import { CategoriesRow } from '@/components/home/categories-row';
 import { FeaturedDealsSection } from '@/components/home/featured-deals-section';
 import { GrowSection } from '@/components/home/grow-section';
+import { HelpLinks } from '@/components/home/help-links';
 import { HeroPromo } from '@/components/home/hero-promo';
 import { HomeHeader } from '@/components/home/home-header';
 import { PickupSection } from '@/components/home/pickup-section';
@@ -159,19 +160,19 @@ export function HomeScreen() {
           />
         </Reveal>
         <Reveal index={6}>
-          <BrandsRow state={brands} onSelect={go.openBrand} onSeeAll={go.openProducts} />
+          <BrandsRow state={brands} onSelect={go.openBrand} onSeeAll={go.openBrands} />
         </Reveal>
         <Reveal index={6}>
-          <GrowSection
-            onExplore={() => go.comingSoon('Advertising program')}
-            onJoin={() => go.comingSoon('Join Sunhub')}
-          />
+          <GrowSection onExplore={() => go.openWebPage('/marketing')} onJoin={go.joinSunhub} />
         </Reveal>
         <Reveal index={6}>
-          <ReviewsSection onViewAll={() => go.comingSoon('Reviews')} />
+          <ReviewsSection onViewAll={() => go.openWebPage('/about-sunhub')} />
         </Reveal>
         <Reveal index={6}>
           <ArticlesSection state={articles} onSelect={go.openArticle} onGoToBlog={go.openBlog} />
+        </Reveal>
+        <Reveal index={6}>
+          <HelpLinks onOpen={go.openInfo} />
         </Reveal>
       </Animated.ScrollView>
     </View>
