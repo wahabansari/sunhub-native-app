@@ -5,11 +5,17 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MenuRow } from '@/components/account/account-parts';
 import type { IconName } from '@/components/icons/icon';
 import { ListingHeader } from '@/components/listing/listing-header';
-import { INFO_GROUPS, type InfoPage } from '@/constants/info-pages';
+import { INFO_GROUPS } from '@/constants/info-pages';
 import { useGoBack } from '@/hooks/use-go-back';
-import { openSunhubPage } from '@/utils/web-pages';
 
 const ICONS: Record<string, IconName> = {
+  stores: 'building',
+  exclusive: 'star',
+  videos: 'sun',
+  calculator: 'layers',
+  'custom-order': 'cart',
+  'rv-quote': 'sun',
+  advertise: 'trend',
   faq: 'chat',
   contact: 'phone',
   'how-to-buy': 'cart',
@@ -21,20 +27,15 @@ const ICONS: Record<string, IconName> = {
   'do-not-sell': 'lock',
 };
 
-/** Help, company and legal pages. Long legal text opens on the website so it is always current. */
+/** Everything outside shopping and the account: discovery pages, request forms, help and legal. */
 export function InfoHubScreen() {
   const router = useRouter();
   const goBack = useGoBack();
   const insets = useSafeAreaInsets();
 
-  const open = (page: InfoPage) => {
-    if (page.route) router.push(page.route);
-    else if (page.webPath) void openSunhubPage(page.webPath);
-  };
-
   return (
     <View className="flex-1 bg-white">
-      <ListingHeader title="Help & information" onBack={goBack} />
+      <ListingHeader title="Explore & help" onBack={goBack} />
       <ScrollView
         contentContainerStyle={{ padding: 16, gap: 22, paddingBottom: insets.bottom + 24 }}
         showsVerticalScrollIndicator={false}
@@ -50,7 +51,7 @@ export function InfoHubScreen() {
                 icon={ICONS[page.id] ?? 'doc'}
                 label={page.title}
                 hint={page.hint}
-                onPress={() => open(page)}
+                onPress={() => router.push(page.href)}
               />
             ))}
           </View>

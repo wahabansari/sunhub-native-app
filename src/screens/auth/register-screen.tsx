@@ -1,6 +1,6 @@
-import { Redirect } from 'expo-router';
+import { Redirect, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Linking, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { AuthLink } from '@/components/auth/auth-link';
 import { AuthScaffold } from '@/components/auth/auth-scaffold';
@@ -9,7 +9,6 @@ import { CheckboxRow } from '@/components/forms/checkbox-row';
 import { FormBanner } from '@/components/forms/form-banner';
 import { SubmitButton } from '@/components/forms/submit-button';
 import { TextField } from '@/components/forms/text-field';
-import { WEB_ORIGIN } from '@/constants/info-pages';
 import { useAccountRequest } from '@/hooks/use-account-request';
 import { useAuth } from '@/hooks/use-auth';
 import { useAuthRedirect } from '@/hooks/use-auth-redirect';
@@ -23,8 +22,6 @@ import {
   type RegisterFormErrors,
   type RegisterFormValues,
 } from '@/validation/auth';
-
-const TERMS_URL = `${WEB_ORIGIN}/terms-of-use`;
 
 const EMPTY_FORM: RegisterFormValues = {
   role: 'customer',
@@ -50,6 +47,7 @@ function RegistrationDone({ email, onLogin }: { email: string; onLogin: () => vo
 }
 
 export function RegisterScreen() {
+  const router = useRouter();
   const goBack = useGoBack();
   const { state } = useAuth();
   const { destination, goTo } = useAuthRedirect();
@@ -192,7 +190,7 @@ export function RegisterScreen() {
       >
         I have read and agree to the{' '}
         <Text
-          onPress={() => void Linking.openURL(TERMS_URL)}
+          onPress={() => router.push('/info/terms-of-use')}
           accessibilityRole="link"
           className="font-inter-semibold text-primary"
         >

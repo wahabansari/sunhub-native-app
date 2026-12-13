@@ -163,10 +163,10 @@ export function HomeScreen() {
           <BrandsRow state={brands} onSelect={go.openBrand} onSeeAll={go.openBrands} />
         </Reveal>
         <Reveal index={6}>
-          <GrowSection onExplore={() => go.openWebPage('/marketing')} onJoin={go.joinSunhub} />
+          <GrowSection onExplore={go.openAdvertise} onJoin={go.joinSunhub} />
         </Reveal>
         <Reveal index={6}>
-          <ReviewsSection onViewAll={() => go.openWebPage('/about-sunhub')} />
+          <ReviewsSection onViewAll={go.openAbout} />
         </Reveal>
         <Reveal index={6}>
           <ArticlesSection state={articles} onSelect={go.openArticle} onGoToBlog={go.openBlog} />

@@ -11,8 +11,11 @@ import { RemoteImage } from '@/components/media/remote-image';
 import { Bone, SkeletonPulse } from '@/components/motion/bone';
 import { Chips, ContactRow, ProjectCard } from '@/components/storefront/storefront-parts';
 import { useAuth } from '@/hooks/use-auth';
+import { useSavedStores, useToggleSavedStore } from '@/hooks/use-discover';
 import { useGoBack } from '@/hooks/use-go-back';
+import { useRequireAuth } from '@/hooks/use-require-auth';
 import { useProjects, useStore } from '@/hooks/use-storefront';
+import { colors } from '@/theme/tokens';
 import { safeTrackingUrl } from '@/utils/links';
 import { isValidEmail } from '@/utils/validation';
 
@@ -42,12 +45,36 @@ export function StorefrontScreen() {
   const isOwner =
     state.status === 'authenticated' && Boolean(sellerId) && state.user?.id === sellerId;
   const data = store.store;
+  const requireAuth = useRequireAuth();
+  const saved = useSavedStores();
+  const toggle = useToggleSavedStore();
+  const isSaved = Boolean(data) && saved.stores.some((entry) => entry.id === data?.id);
+
+  const toggleSaved = () =>
+    requireAuth('Saved stores', () => {
+      if (data && !toggle.isPending) toggle.mutate({ storeId: data.id, wasSaved: isSaved });
+    });
   const website = data ? safeTrackingUrl(data.website) : undefined;
   const phoneDigits = data?.phone.replace(/[^\d+]/g, '') ?? '';
 
   return (
     <View className="flex-1 bg-white">
-      <ListingHeader title="Storefront" onBack={goBack} />
+      <ListingHeader
+        title="Storefront"
+        onBack={goBack}
+        actions={
+          data && !isOwner
+            ? [
+                {
+                  icon: 'heart',
+                  label: isSaved ? 'Remove from saved stores' : 'Save this store',
+                  color: isSaved ? colors.primary : undefined,
+                  onPress: toggleSaved,
+                },
+              ]
+            : []
+        }
+      />
       {store.isLoading ? (
         <SkeletonPulse>
           <View className="gap-[14px] p-md">

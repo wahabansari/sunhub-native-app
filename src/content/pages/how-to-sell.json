@@ -1,0 +1,301 @@
+{
+  "title": "How to sell",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Login"
+    },
+    {
+      "type": "p",
+      "text": "to your existing Seller account or create a new Seller account here."
+    },
+    {
+      "type": "h",
+      "text": "How to create your listing"
+    },
+    {
+      "type": "h",
+      "text": "What information you need for your listing."
+    },
+    {
+      "type": "li",
+      "text": "Product Information"
+    },
+    {
+      "type": "li",
+      "text": "Sale Price per Watt (Solar Panel), Per Unit (Battery & Inverters)"
+    },
+    {
+      "type": "li",
+      "text": "Quantity on Hand for sale"
+    },
+    {
+      "type": "li",
+      "text": "Product Images and/or Supporting documentation"
+    },
+    {
+      "type": "h",
+      "text": "Autofill Product Information"
+    },
+    {
+      "type": "p",
+      "text": "Creating your listing is simple, Sunhub Trader Platform autofills product details. You can search by manufacturer SKU or Part Number, if a match is found the system will autofill the product details, including information from the specification sheet. You can override any populated information."
+    },
+    {
+      "type": "h",
+      "text": "Set Price and Contract Terms"
+    },
+    {
+      "type": "p",
+      "text": "The platform allows buyers to negotiate price and terms, You can set the Sale price, and the contract terms. The buyers will send offers and may negotiate terms. The contract terms can include negotiable items such as incoterms, connectors, warranty, payment and delivery schedule."
+    },
+    {
+      "type": "h",
+      "text": "Quantity on Hand"
+    },
+    {
+      "type": "p",
+      "text": "Sunhub Trader platform provides a Inventory calculator on page to help you calculate the quantity on hand. The calculator leverages the product specification to let you know the Total Watts based on panel pieces or calculates Panel quantity based on Watts available, and lists the number of pallets or containers required with total weight."
+    },
+    {
+      "type": "h",
+      "text": "MOQ (Minimum Order Quantity)"
+    },
+    {
+      "type": "p",
+      "text": "When you list your product, you can also define the minimum order quantity, this the minimum a customer must buy from the quantity on hand you listed. You can list this in terms of Watts, pieces, pallets or containers."
+    },
+    {
+      "type": "h",
+      "text": "Images and Documentation"
+    },
+    {
+      "type": "p",
+      "text": "The platform allows you to upload the product images, and supporting documentation that you think the buyers will find useful, such as Warranty, Certifications, and product literature."
+    },
+    {
+      "type": "h",
+      "text": "Prohibited Content"
+    },
+    {
+      "type": "p",
+      "text": "Vulgar and offensive content may not be entered in the listing, the listing when submitted goes through a Sunhub content approval and pricing process before being published. No company or personal information is allowed in the listing, such as website URL and contact info. Sunhub maintains anonymity between buyer and sellers during the bidding process."
+    },
+    {
+      "type": "h",
+      "text": "Receive Inquiries or Offers"
+    },
+    {
+      "type": "p",
+      "text": "When you receive bids on your listing, you can view in your Sellers account notification for the listing that a buyer has made an inquiry or a bid on your listing. The platform will also notify you via email that you got a message or bid on your listing."
+    },
+    {
+      "type": "h",
+      "text": "To View Offers/Bids"
+    },
+    {
+      "type": "h",
+      "text": "Offers"
+    },
+    {
+      "type": "p",
+      "text": "All the active listings with bids are listed, and you can view individual bids or inquiries. Each Buyer’s bid is uniquely identified, and your communication is specific to it."
+    },
+    {
+      "type": "h",
+      "text": "Automatic Inventory Management"
+    },
+    {
+      "type": "p",
+      "text": "Buyer can submit bids for partial inventory you listed, and you can sell to multiple bidders and Sunhub automatically manages your inventory, and notifies active bidders of the changes as you sell. You can also go to your listing and update available inventory if sold offline. System safeguards you from over selling from what you have on hand, it subtracts quantities sold as you accept offers."
+    },
+    {
+      "type": "h",
+      "text": "Sunhub Assistant"
+    },
+    {
+      "type": "p",
+      "text": "Your chat communication or negotiation with Buyer is moderated by Sunhub Assistant. Sunhub manages the contract terms centrally for both parties."
+    },
+    {
+      "type": "h",
+      "text": "Price per Watt (Applies to panels only)"
+    },
+    {
+      "type": "p",
+      "text": "Price is listed and negotiated per Watt, as commonly done in the Solar industry for panels by installers, distributors and manufacturers."
+    },
+    {
+      "type": "h",
+      "text": "Contract Terms"
+    },
+    {
+      "type": "p",
+      "text": "You can always view terms, the latest or updated price/terms are always displayed on the top bar of the chat window for the listing."
+    },
+    {
+      "type": "h",
+      "text": "Accept Bid"
+    },
+    {
+      "type": "p",
+      "text": "You can accept the bid on the top of the chat window or click on the Offer message on the chat message to accept. You may have multiple bids with varying terms in each, and you can accept what works best for you. Example you may offer delivery to one buyer and another pickup, but negotiate price with each independently based on the terms."
+    },
+    {
+      "type": "li",
+      "text": "Step 1. Login to seller account."
+    },
+    {
+      "type": "li",
+      "text": "Step 2. View your Product listing"
+    },
+    {
+      "type": "li",
+      "text": "Step 3. Select the offers."
+    },
+    {
+      "type": "li",
+      "text": "Step 4. Chat window displays the bid, terms and details"
+    },
+    {
+      "type": "h",
+      "text": "Negotiate Price and Terms"
+    },
+    {
+      "type": "p",
+      "text": "The Sunhub Trading Platform allows you to negotiate price and contract terms live. Once accepted by both parties, the contract is binding."
+    },
+    {
+      "type": "h",
+      "text": "To negotiate Price and Terms"
+    },
+    {
+      "type": "h",
+      "text": "What can be negotiated?"
+    },
+    {
+      "type": "li",
+      "text": "Purchasing Quantity"
+    },
+    {
+      "type": "li",
+      "text": "Price per Watt/Unit"
+    },
+    {
+      "type": "li",
+      "text": "Incoterms"
+    },
+    {
+      "type": "li",
+      "text": "Payment Terms"
+    },
+    {
+      "type": "li",
+      "text": "Delivery Schedule"
+    },
+    {
+      "type": "li",
+      "text": "Accompanying Accessories such as Connectors"
+    },
+    {
+      "type": "h",
+      "text": "How do you negotiate?"
+    },
+    {
+      "type": "h",
+      "text": "Offers and Bids"
+    },
+    {
+      "type": "p",
+      "text": "Buyer's bids or offers relay price, quantity, and terms. You can sell the same product to different bidders each with different price, quantity, and terms. For instance, you can sell for a higher price if delivery is included, vs for pickup you may reduce the price. You can negotiate all those components with buyers to come to an agreement."
+    },
+    {
+      "type": "h",
+      "text": "Chat Interface"
+    },
+    {
+      "type": "p",
+      "text": "Sunhub provided a chat interface, where you communicate with Sunhub Assistant to update or modify contract terms and/or accept or decline bids."
+    },
+    {
+      "type": "h",
+      "text": "Sunhub Assistant"
+    },
+    {
+      "type": "p",
+      "text": "Your chat communication or negotiation with Buyer is moderated by Sunhub Assistant. Sunhub manages the contract terms centrally for both parties. The contract terms are updated by Sunhub Assistant after validating with both parties. A system message is sent to both parties every time terms are updated, and they can be viewed in real time."
+    },
+    {
+      "type": "h",
+      "text": "Buyer / Seller Anonymity"
+    },
+    {
+      "type": "p",
+      "text": "During listing and negotiations Sunhub maintains the buyer and seller privacy. Sunhub Assistant serves as the moderator between the two parties."
+    },
+    {
+      "type": "h",
+      "text": "Help from Sunhub in negotiations"
+    },
+    {
+      "type": "p",
+      "text": "Sunhub as a moderator can also fill the gap in negotiations. For instance, if a seller can not provide delivery, and the buyer is looking for delivery, Sunhub can leverage its inhouse logistic management capabilities to offer pickup and delivery. In this case Seller and Buyer both get what they want, and Sunhub Assistant creates an independent contract with each to bridge the deal."
+    },
+    {
+      "type": "li",
+      "text": "Step 1. Select the offers for your product listing"
+    },
+    {
+      "type": "li",
+      "text": "Step 2. Chat window displays the bid, terms and details"
+    },
+    {
+      "type": "li",
+      "text": "Step 3. Submit a counter offer by updating offer on chat"
+    },
+    {
+      "type": "li",
+      "text": "Step 4. And/Or Discuss terms for update in chat window"
+    },
+    {
+      "type": "li",
+      "text": "Step 5. And/Or Accept or Decline the bid using the button in chat window"
+    },
+    {
+      "type": "h",
+      "text": "Accept Best Offer"
+    },
+    {
+      "type": "p",
+      "text": "You can receive multiple bids from different Buyers, each may also have different requests for terms with their bid. You can select the best offer with respect to the terms associated with them, and accept."
+    },
+    {
+      "type": "p",
+      "text": "For instance, one buyer may want to have terms with 20% down payment, and 80% payment on delivery, vs another buyer may pay 100% upfront. You may choose to accept the price that suits you the best with attached terms."
+    },
+    {
+      "type": "p",
+      "text": "Once both parties accept the price with agreed terms, the deal will go into contract, the system will generate a message informing both parties the Offer or Bid has been accepted. The system will send a message to both parties confirming the product, price, quantity and terms accepted, and a downloadable binding contract."
+    },
+    {
+      "type": "h",
+      "text": "Sunhub Contract"
+    },
+    {
+      "type": "p",
+      "text": "The contracts for Buyer and Seller are with Sunhub. Sunhub generates contracts with agreed terms by each party with Sunhub. The contract is emailed by the platform to both parties."
+    },
+    {
+      "type": "p",
+      "text": "Note, the price and terms on the contract between Seller and Sunhub, and Buyer and Sunhub may be different. For instance, if a seller can not provide delivery, and the buyer is looking for delivery, Sunhub can leverage its inhouse logistic management capabilities to offer pickup and delivery, where this cost is added to price for the Buyer. In this case Seller and Buyer both get what they want, and Sunhub creates an independent contract with each to bridge the deal."
+    },
+    {
+      "type": "h",
+      "text": "Receive Payments per Terms"
+    },
+    {
+      "type": "p",
+      "text": "Seller on the listing identifies the bank account information, and Sunhub make payment after collection from Buyer as per the terms outlined in contract."
+    }
+  ]
+}

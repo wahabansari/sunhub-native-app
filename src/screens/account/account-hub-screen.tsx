@@ -79,6 +79,12 @@ export function AccountHubScreen() {
               hint="Orders you have placed"
               onPress={() => router.push('/account/orders')}
             />
+            <MenuRow
+              icon="star"
+              label="My reviews"
+              hint="Rate products you bought"
+              onPress={() => router.push('/account/reviews')}
+            />
           </Group>
         ) : null}
 
@@ -161,9 +167,15 @@ export function AccountHubScreen() {
             onPress={() => router.push('/order-status')}
           />
           <MenuRow
+            icon="building"
+            label="Saved stores"
+            hint="Storefronts you follow"
+            onPress={() => router.push('/account/saved-stores')}
+          />
+          <MenuRow
             icon="chat"
-            label="Help & information"
-            hint="FAQ, contact, legal"
+            label="Explore & help"
+            hint="Stores, videos, quotes, FAQ and legal"
             onPress={() => router.push('/info')}
           />
           <MenuRow

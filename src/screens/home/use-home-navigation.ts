@@ -7,7 +7,6 @@ import { env } from '@/config/env';
 import { useAuth } from '@/hooks/use-auth';
 import { useAddToCart } from '@/hooks/use-cart';
 import { useStartChat } from '@/hooks/use-trader';
-import { openSunhubPage } from '@/utils/web-pages';
 import type { QUICK_ACTIONS } from '@/constants/home-content';
 import type { HomeArticle, HomeBrand, HomeCategory, HomeDeal, HomeProduct } from '@/types/home';
 
@@ -36,7 +35,8 @@ export function useHomeNavigation(scrollToPickup: () => void) {
       openBrands: () => router.push('/brands'),
       openInfo: () => router.push('/info'),
       joinSunhub: () => router.push('/register'),
-      openWebPage: (path: string) => void openSunhubPage(path),
+      openAdvertise: () => router.push('/request/advertise'),
+      openAbout: () => router.push('/info/about'),
       openDeal: (deal: HomeDeal) => router.push(`/deals/${deal.id}`),
       openProduct: (product: HomeProduct) => router.push(`/products/${product.id}`),
       openCategory: (category: HomeCategory) =>
@@ -50,7 +50,7 @@ export function useHomeNavigation(scrollToPickup: () => void) {
         if (id === 'trader') router.push('/deals');
         else if (id === 'direct') router.push('/products');
         else if (id === 'pickup') scrollToPickup();
-        else showComingSoon('Calculators');
+        else router.push('/calculator');
       },
       openProfile: () => router.push(isSignedIn ? '/account' : '/login'),
       chat: (deal: HomeDeal) => chatStarter.start(deal.id),

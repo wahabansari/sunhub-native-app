@@ -1,6 +1,8 @@
 export interface OrderLine {
   name: string;
   qty: number;
+  /** The catalog product, when the order line still points at one. */
+  productId?: string;
 }
 
 /** One purchase from the buyer's order history. */

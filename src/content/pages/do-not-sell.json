@@ -1,0 +1,61 @@
+{
+  "title": "Do not sell or share",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Your privacy choices at Sunhub"
+    },
+    {
+      "type": "p",
+      "text": "Sunhub respects your privacy choices. If you are a California resident (or a resident of a state with similar privacy laws), you have the right to opt out of the \"sale\" or \"sharing\" of your personal information for cross-context behavioral advertising, as those terms are defined under the California Consumer Privacy Act (CCPA/CPRA)."
+    },
+    {
+      "type": "p",
+      "text": "What this means on our site"
+    },
+    {
+      "type": "p",
+      "text": "Sunhub uses cookies and similar technologies from advertising partners (for example, Google Ads, Meta, and LinkedIn) that may involve the \"sale\" or \"sharing\" of certain identifiers, such as your device or browser identifiers and IP address. You can opt out of this at any time using the options below."
+    },
+    {
+      "type": "p",
+      "text": "How to opt out"
+    },
+    {
+      "type": "li",
+      "text": "Manage your cookie preferences"
+    },
+    {
+      "type": "li",
+      "text": "Use our cookie preference center to turn off \"Advertising / Sale & Sharing\" cookies. This applies to the browser and device you are currently using."
+    },
+    {
+      "type": "li",
+      "text": "We honor Global Privacy Control (GPC) If your browser or a browser extension sends a Global Privacy Control (GPC) signal, we automatically treat it as a request to opt out of the sale and sharing of your personal information. No further action is needed."
+    },
+    {
+      "type": "li",
+      "text": "Submit a request to us directly You can also email us at data.privacy@sunhub.com to request that we not sell or share your personal information."
+    },
+    {
+      "type": "p",
+      "text": "Please note"
+    },
+    {
+      "type": "p",
+      "text": "Your opt-out preference is stored in a cookie and is specific to the browser and device you use. If you clear your cookies, use a different browser, or use a different device, you will need to opt out again."
+    },
+    {
+      "type": "p",
+      "text": "More information"
+    },
+    {
+      "type": "p",
+      "text": "For full details on how we collect, use, and share personal information, and on your privacy rights and how to exercise them, please see our Privacy Policy."
+    },
+    {
+      "type": "p",
+      "text": "Questions about this page or your privacy rights: data.privacy@sunhub.com"
+    }
+  ]
+}

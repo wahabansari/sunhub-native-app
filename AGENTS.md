@@ -14,6 +14,7 @@ that apply to every task.
 - [docs/AUTH.md](docs/AUTH.md)
 - [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md)
 - [docs/TESTING.md](docs/TESTING.md)
+- [docs/DISCOVER.md](docs/DISCOVER.md)
 
 The web reference at `../sunhub3.0` is read-only. Do not edit it or copy secrets
 from it.

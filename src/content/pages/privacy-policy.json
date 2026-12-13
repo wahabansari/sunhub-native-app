@@ -1,0 +1,761 @@
+{
+  "title": "Privacy policy",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Privacy Policy of Sunhub, LLC."
+    },
+    {
+      "type": "p",
+      "text": "Last Updated: 07/10/2026"
+    },
+    {
+      "type": "p",
+      "text": "We take your privacy seriously, and this Privacy Policy explains how we collect, use, share, and protect information about you when you visit our website, use our services, or interact with us (collectively, the \"Services\"). Please read it carefully."
+    },
+    {
+      "type": "p",
+      "text": "This Policy applies to all visitors, registered users, and business contacts who interact with our Services, whether as buyers, sellers, or browsers. It covers our online and offline data practices, including our use of cookies and third-party tracking technologies."
+    },
+    {
+      "type": "p",
+      "text": "If you are a California resident, please pay particular attention to Section 10 (Your California Privacy Rights), which describes your rights under the California Consumer Privacy Act (\"CCPA\") and California Invasion of Privacy Act (\"CIPA\")."
+    },
+    {
+      "type": "p",
+      "text": "If you are located in the European Economic Area, the United Kingdom, or Switzerland, please also review Section 11 (Notice for EEA, UK, and Switzerland Residents)."
+    },
+    {
+      "type": "p",
+      "text": "By using our Services, you acknowledge this Policy. If you do not agree, please discontinue use of the Services."
+    },
+    {
+      "type": "h",
+      "text": "1. WHAT DOES THIS POLICY COVER?"
+    },
+    {
+      "type": "p",
+      "text": "This Privacy Policy covers information we collect through our website, mobile applications, online portals, email communications, and any other digital or offline touchpoint that links to this Policy (collectively, the \"Services\"). It does not cover third-party websites, applications, or services that may link to or from our Services. Those third parties have their own privacy policies, and we encourage you to review them."
+    },
+    {
+      "type": "p",
+      "text": "This Policy also applies to business-to-business contacts, including contacts with our customers, suppliers, and partners in accordance with applicable law."
+    },
+    {
+      "type": "li",
+      "text": "Employment Information: This Policy does not cover personal information we collect from job applicants, employees, or contractors in an employment capacity."
+    },
+    {
+      "type": "h",
+      "text": "2. INFORMATION WE COLLECT AND HOW WE COLLECT IT"
+    },
+    {
+      "type": "p",
+      "text": "The types of information we collect depend on how you interact with us. We collect information in three main ways: information you provide directly, information we collect automatically, and information we receive from third parties."
+    },
+    {
+      "type": "h",
+      "text": "A. Information You Provide Directly"
+    },
+    {
+      "type": "p",
+      "text": "When you register for an account, place an order, submit an inquiry, or otherwise interact with our Services, you may provide us with:"
+    },
+    {
+      "type": "li",
+      "text": "Identifiers: name, email address, mailing address, phone number, username, and account credentials."
+    },
+    {
+      "type": "li",
+      "text": "Commercial Information: products or services viewed, purchased, or inquired about; transaction history; order details."
+    },
+    {
+      "type": "li",
+      "text": "Financial Information: billing details processed through our payment provider. We do not store full payment card numbers."
+    },
+    {
+      "type": "li",
+      "text": "Professional or Employment Information: company name, job title, and industry, where you voluntarily provide them."
+    },
+    {
+      "type": "li",
+      "text": "Communications: messages, inquiries, support requests, and survey responses you send us."
+    },
+    {
+      "type": "h",
+      "text": "B. Information Collected Automatically"
+    },
+    {
+      "type": "p",
+      "text": "When you visit or use our Services, we and our third-party partners automatically collect information about your device, browser, and activity. This includes:"
+    },
+    {
+      "type": "li",
+      "text": "Internet or Network Activity: pages visited, links clicked, time spent on pages, search terms used within our Services, and interaction data."
+    },
+    {
+      "type": "li",
+      "text": "Device and Technical Information: IP address, device type, operating system, browser type and version, screen resolution, language settings, and device identifiers."
+    },
+    {
+      "type": "li",
+      "text": "Geolocation Data: approximate location inferred from your IP address."
+    },
+    {
+      "type": "li",
+      "text": "Inferences: profiles reflecting your preferences, interests, and behavior derived from your activity data."
+    },
+    {
+      "type": "p",
+      "text": "We collect this information using cookies, pixels, tags, SDKs, web beacons, and similar tracking technologies, described further in Section 4 (Cookies and Tracking Technologies)."
+    },
+    {
+      "type": "h",
+      "text": "C. Information We Receive from Third Parties"
+    },
+    {
+      "type": "p",
+      "text": "We may receive information about you from our third-party service providers, analytics partners, advertising networks, and publicly available sources. For example, we may receive updated contact information or information about your interactions with our advertising on third-party platforms."
+    },
+    {
+      "type": "h",
+      "text": "3. CATEGORIES OF PERSONAL INFORMATION WE COLLECT"
+    },
+    {
+      "type": "p",
+      "text": "The table below identifies the categories of personal information we collected in the preceding 12 months, mapped to the California Consumer Privacy Act's statutory categories, along with our expected retention period for each."
+    },
+    {
+      "type": "li",
+      "text": "Category: A. Identifiers\nExamples: Name, alias, email address, IP address, account name, unique online identifiers, device identifiers.\nCollected?: YES\nRetention Period: Duration of account + 3 years, or as required by law."
+    },
+    {
+      "type": "li",
+      "text": "Category: B. California Customer Records (Cal. Civ. Code § 1798.80(e))\nExamples: Name, address, telephone number, credit card or financial account number, employment information.\nCollected?: YES\nRetention Period: Duration of account + 3 years, or as required by law."
+    },
+    {
+      "type": "li",
+      "text": "Category: C. Protected Classification Characteristics\nExamples: Age (40+), race, national origin, sex, disability status, veteran status, as voluntarily provided.\nCollected?: NO\nRetention Period: N/A"
+    },
+    {
+      "type": "li",
+      "text": "Category: D. Commercial Information\nExamples: Records of products or services purchased, browsed, or considered; purchasing or consumption history or tendencies.\nCollected?: YES\nRetention Period: Duration of account + 3 years."
+    },
+    {
+      "type": "li",
+      "text": "Category: E. Biometric Information\nExamples: Fingerprints, faceprints, voiceprints, or other biometric identifiers.\nCollected?: NO\nRetention Period: N/A"
+    },
+    {
+      "type": "li",
+      "text": "Category: F. Internet or Network Activity\nExamples: Browsing history, search history, clickstream data, interactions with our website, advertisements, and content.\nCollected?: YES\nRetention Period: Up to 24 months."
+    },
+    {
+      "type": "li",
+      "text": "Category: G. Geolocation Data\nExamples: Approximate physical location derived from IP address.\nCollected?: YES\nRetention Period: Up to 24 months."
+    },
+    {
+      "type": "li",
+      "text": "Category: H. Sensory / Audio-Visual Data\nExamples: Audio, electronic, visual, or similar information, such as call recordings or customer service communications.\nCollected?: NO\nRetention Period: N/A"
+    },
+    {
+      "type": "li",
+      "text": "Category: I. Professional or Employment Information\nExamples: Company name, job title, industry, professional background voluntarily provided.\nCollected?: YES\nRetention Period: Duration of business relationship + 3 years."
+    },
+    {
+      "type": "li",
+      "text": "Category: J. Non-Public Education Information (FERPA)\nExamples: Education records maintained by educational institutions.\nCollected?: NO\nRetention Period: N/A"
+    },
+    {
+      "type": "li",
+      "text": "Category: K. Inferences\nExamples: Profiles derived from other personal information reflecting preferences, behavior, interests, or tendencies.\nCollected?: YES\nRetention Period: Up to 24 months."
+    },
+    {
+      "type": "li",
+      "text": "Category: L. Sensitive Personal Information\nExamples: See Sensitive Personal Information table below.\nCollected?: LIMITED, see below\nRetention Period: See below."
+    },
+    {
+      "type": "h",
+      "text": "Sensitive Personal Information"
+    },
+    {
+      "type": "p",
+      "text": "The CCPA identifies a subset of personal information as \"sensitive.\" We only collect or use sensitive personal information to the extent necessary to provide our Services or as otherwise permitted by law. The table below identifies which sensitive personal information categories we collect and how we use them."
+    },
+    {
+      "type": "li",
+      "text": "Sensitive PI Category: L.1. Government identifiers (SSN, driver's license, passport)\nDo We Collect?: Only where required to complete a transaction or verify identity.\nRetention: As required by law."
+    },
+    {
+      "type": "li",
+      "text": "Sensitive PI Category: L.2. Account access credentials (login + password/PIN)\nDo We Collect?: YES, hashed/encrypted credentials for account access.\nRetention: Duration of account."
+    },
+    {
+      "type": "li",
+      "text": "Sensitive PI Category: L.3. Precise geolocation (within ~1,850 feet)\nDo We Collect?: NO, we collect only approximate geolocation.\nRetention: N/A"
+    },
+    {
+      "type": "li",
+      "text": "Sensitive PI Category: L.4. Racial or ethnic origin\nDo We Collect?: NO\nRetention: N/A"
+    },
+    {
+      "type": "li",
+      "text": "Sensitive PI Category: L.5. Citizenship or immigration status\nDo We Collect?: NO\nRetention: N/A"
+    },
+    {
+      "type": "li",
+      "text": "Sensitive PI Category: L.6. Religious or philosophical beliefs\nDo We Collect?: NO\nRetention: N/A"
+    },
+    {
+      "type": "li",
+      "text": "Sensitive PI Category: L.7. Union membership\nDo We Collect?: NO\nRetention: N/A"
+    },
+    {
+      "type": "li",
+      "text": "Sensitive PI Category: L.8. Mail, email, or text message contents not directed to us\nDo We Collect?: NO\nRetention: N/A"
+    },
+    {
+      "type": "li",
+      "text": "Sensitive PI Category: L.9. Genetic data\nDo We Collect?: NO\nRetention: N/A"
+    },
+    {
+      "type": "li",
+      "text": "Sensitive PI Category: L.10. Neural data\nDo We Collect?: NO\nRetention: N/A"
+    },
+    {
+      "type": "li",
+      "text": "Sensitive PI Category: L.11. Unique identifying biometric information\nDo We Collect?: NO\nRetention: N/A"
+    },
+    {
+      "type": "li",
+      "text": "Sensitive PI Category: L.12. Health information\nDo We Collect?: NO\nRetention: N/A"
+    },
+    {
+      "type": "li",
+      "text": "Sensitive PI Category: L.13. Sex life or sexual orientation\nDo We Collect?: NO\nRetention: N/A"
+    },
+    {
+      "type": "li",
+      "text": "Sensitive PI Category: L.14. Children's personal information (under age 16)\nDo We Collect?: NO, our Services are not directed at children under 13.\nRetention: N/A"
+    },
+    {
+      "type": "p",
+      "text": "We do not use or disclose sensitive personal information for purposes other than the CCPA's Permitted SPI Purposes (i.e., to provide and improve our Services, maintain security and integrity, fulfill transactions, and comply with law). Accordingly, we do not provide a \"Limit the Use of My Sensitive Personal Information\" link, as we do not use sensitive personal information beyond those permitted purposes."
+    },
+    {
+      "type": "h",
+      "text": "4. COOKIES AND TRACKING TECHNOLOGIES"
+    },
+    {
+      "type": "p",
+      "text": "We use cookies, pixels, tags, SDKs, and similar technologies on our website to collect information automatically when you visit. Some of these are placed by us directly; others are placed by our third-party partners. Both types may transmit your IP address and device/browser identifiers to third parties as part of their normal operation."
+    },
+    {
+      "type": "h",
+      "text": "Types of Cookies We Use"
+    },
+    {
+      "type": "li",
+      "text": "Operational / Strictly Necessary Cookies: Essential to the functioning of our website. They enable core features such as page navigation, secure login, and shopping cart functionality. These cannot be disabled without impairing the Services."
+    },
+    {
+      "type": "li",
+      "text": "Functional Cookies: Enable enhanced features and personalization, such as remembering your preferences and settings between sessions."
+    },
+    {
+      "type": "li",
+      "text": "Performance / Analytics Cookies: Help us understand how visitors use our website so we can improve it. These may be set by us or by third-party analytics providers."
+    },
+    {
+      "type": "li",
+      "text": "Targeting / Advertising Cookies: Track your browsing activity across our site and other websites to deliver relevant advertisements, measure ad effectiveness, and build audience profiles. These are placed by our advertising partners and constitute the transmission of personal information to third parties."
+    },
+    {
+      "type": "h",
+      "text": "Categories of Third-Party Services Active on Our Website"
+    },
+    {
+      "type": "p",
+      "text": "We integrate third-party services into our website that may automatically receive your IP address, device identifiers, and browsing activity when you visit. The table below describes the categories of those services. A current list of specific providers is available upon request by contacting us at data.privacy@sunhub.com."
+    },
+    {
+      "type": "li",
+      "text": "Category of Third-Party Service: Web Analytics\nPurpose: Measures website traffic, page views, session duration, and user behavior to help us understand how our Services are used and improve them.\nInformation Transmitted: IP address, device/browser identifiers, page URLs, session data, interaction events."
+    },
+    {
+      "type": "li",
+      "text": "Category of Third-Party Service: Advertising Networks and Ad Measurement\nPurpose: Tracks ad impressions, clicks, and conversions to measure the effectiveness of our paid advertising campaigns across third-party platforms.\nInformation Transmitted: IP address, device/browser identifiers, conversion events, referral URLs."
+    },
+    {
+      "type": "li",
+      "text": "Category of Third-Party Service: Remarketing and Audience Building\nPurpose: Enables delivery of targeted advertisements to prior visitors of our website on third-party platforms and ad networks.\nInformation Transmitted: IP address, device/browser identifiers, browsing and interaction history, audience segment data."
+    },
+    {
+      "type": "li",
+      "text": "Category of Third-Party Service: Tag Management\nPurpose: Manages and deploys other tracking tags and scripts on our website, controlling when and how they fire.\nInformation Transmitted: Coordinates data flows between our website and third-party tracking services; does not independently collect end-user data beyond what is passed to it."
+    },
+    {
+      "type": "li",
+      "text": "Category of Third-Party Service: Session Recording and Behavior Analytics\nPurpose: Records visitor sessions, generates heatmaps, and tracks user interaction patterns (clicks, scrolls, navigation) to improve website usability.\nInformation Transmitted: IP address, device/browser identifiers, full or partial session replays, click and scroll data. Form fields containing personal information are masked."
+    },
+    {
+      "type": "li",
+      "text": "Category of Third-Party Service: Customer Messaging and Live Chat\nPurpose: Powers live chat widgets, in-app messaging, and automated customer support interactions on our website.\nInformation Transmitted: IP address, device identifiers, chat message content you voluntarily provide, session and configuration data."
+    },
+    {
+      "type": "li",
+      "text": "Category of Third-Party Service: Payment Processing and Fraud Prevention\nPurpose: Facilitates secure payment transactions and performs device fingerprinting for fraud detection and prevention purposes.\nInformation Transmitted: IP address, device fingerprint data, browser characteristics. Full payment card numbers are not stored by us."
+    },
+    {
+      "type": "li",
+      "text": "Category of Third-Party Service: Marketing Automation and CRM\nPurpose: Tracks website visitor behavior to support email marketing, lead nurturing, and customer relationship management workflows.\nInformation Transmitted: IP address, device/browser identifiers, page visit history, email engagement data."
+    },
+    {
+      "type": "li",
+      "text": "Category of Third-Party Service: Mapping and Location Services\nPurpose: Provides embedded mapping functionality on our website.\nInformation Transmitted: IP address, map interaction data, usage telemetry transmitted to the mapping service provider."
+    },
+    {
+      "type": "li",
+      "text": "Category of Third-Party Service: AI-Powered Features\nPurpose: Powers AI-assisted features and tools embedded in our website or Services.\nInformation Transmitted: Usage telemetry, interaction data, and any information you voluntarily submit through AI-powered interfaces."
+    },
+    {
+      "type": "p",
+      "text": "Each of these third-party service providers operates under its own privacy policy. We encourage you to review the privacy policies of any third-party services you interact with through our website. Upon request, we will provide you with a current list of specific third-party providers we use. Contact us at data.privacy@sunhub.com to make this request."
+    },
+    {
+      "type": "h",
+      "text": "Your Cookie Choices"
+    },
+    {
+      "type": "p",
+      "text": "You can manage cookies through your browser settings or through our cookie preference center (if available on your site). You may also use browser-based tools such as the Global Privacy Control (\"GPC\") signal, which we honor as a valid opt-out of personal information sales and sharing for cross-context behavioral advertising (see Section 10)."
+    },
+    {
+      "type": "p",
+      "text": "Please note that disabling certain cookies may affect the functionality of our Services. Blocking operational cookies may prevent you from using core features such as account login and checkout."
+    },
+    {
+      "type": "h",
+      "text": "5. HOW WE USE YOUR INFORMATION"
+    },
+    {
+      "type": "p",
+      "text": "We use the information we collect for the following business and commercial purposes:"
+    },
+    {
+      "type": "li",
+      "text": "Providing and Operating the Services: To process transactions, fulfill orders, manage your account, authenticate users, and deliver the products and services you request."
+    },
+    {
+      "type": "li",
+      "text": "Communications: To send you transactional messages, order confirmations, account updates, and service-related notifications."
+    },
+    {
+      "type": "li",
+      "text": "Customer Support: To respond to your inquiries, resolve disputes, and provide technical assistance."
+    },
+    {
+      "type": "li",
+      "text": "Analytics and Service Improvement: To understand how our Services are used, measure performance, and improve features, content, and user experience."
+    },
+    {
+      "type": "li",
+      "text": "Marketing and Advertising: To send you promotional communications (where permitted), deliver interest-based advertising, and measure the effectiveness of our marketing campaigns. You may opt out of marketing communications at any time."
+    },
+    {
+      "type": "li",
+      "text": "Personalization: To tailor your experience based on your preferences, browsing history, and interactions with us."
+    },
+    {
+      "type": "li",
+      "text": "Security and Fraud Prevention: To detect and prevent fraudulent activity, unauthorized access, and other harmful or illegal conduct."
+    },
+    {
+      "type": "li",
+      "text": "Legal Compliance: To comply with applicable laws, respond to legal process, fulfill regulatory obligations, and exercise or defend our legal rights."
+    },
+    {
+      "type": "li",
+      "text": "Business Transactions: In connection with a merger, acquisition, sale of assets, or similar corporate transaction, your information may be transferred as a business asset."
+    },
+    {
+      "type": "p",
+      "text": "We will not use your personal information for materially different or incompatible purposes without providing you with advance notice and, where required by law, obtaining your consent."
+    },
+    {
+      "type": "h",
+      "text": "6. HOW WE SHARE YOUR INFORMATION"
+    },
+    {
+      "type": "p",
+      "text": "We may share your information in the following circumstances:"
+    },
+    {
+      "type": "h",
+      "text": "A. Service Providers and Contractors"
+    },
+    {
+      "type": "p",
+      "text": "We disclose personal information to third-party service providers who perform services on our behalf, such as web hosting, analytics, payment processing, customer support, marketing, and email delivery. These disclosures are made under written contracts that limit the service provider's use of your information to the specific business purpose for which it was shared and prohibit further sale or sharing of the information."
+    },
+    {
+      "type": "h",
+      "text": "B. Third-Party Advertising and Analytics Partners"
+    },
+    {
+      "type": "p",
+      "text": "We share (and, in some cases, sell) personal information, including identifiers, device data, and internet activity with the third-party advertising networks, analytics providers, and marketing platforms listed in Section 4 (Cookies and Tracking Technologies). This sharing enables cross-context behavioral advertising and audience profiling. You have the right to opt out of this sharing. See Section 10 for details."
+    },
+    {
+      "type": "h",
+      "text": "C. Business Transfers"
+    },
+    {
+      "type": "p",
+      "text": "If we are involved in a merger, acquisition, reorganization, bankruptcy, or sale of all or a portion of our assets, your personal information may be transferred to the acquiring entity. We will notify you as required by applicable law."
+    },
+    {
+      "type": "h",
+      "text": "D. Legal Requirements and Protection of Rights"
+    },
+    {
+      "type": "p",
+      "text": "We may disclose your personal information when we believe in good faith that disclosure is necessary to: comply with applicable law or legal process; respond to a court order, subpoena, or government request; enforce our Terms of Service or other agreements; protect the safety, rights, or property of us, our users, or others; or prevent fraud or other illegal activity."
+    },
+    {
+      "type": "h",
+      "text": "E. With Your Consent"
+    },
+    {
+      "type": "p",
+      "text": "We may share your information with your consent or at your direction for purposes not described in this Policy."
+    },
+    {
+      "type": "h",
+      "text": "What We Do Not Do"
+    },
+    {
+      "type": "li",
+      "text": "Mobile phone numbers: We do not share mobile phone numbers provided to us for messaging or security purposes with third parties or affiliates for marketing or promotional purposes."
+    },
+    {
+      "type": "li",
+      "text": "Sale to data brokers for direct marketing: We do not sell your personal information to data brokers for their own direct marketing use (California Shine the Light Law, Cal. Civ. Code § 1798.83)."
+    },
+    {
+      "type": "h",
+      "text": "7. SOURCES OF PERSONAL INFORMATION"
+    },
+    {
+      "type": "p",
+      "text": "We collect personal information from the following categories of sources:"
+    },
+    {
+      "type": "p",
+      "text": "Directly from you, through registration forms, account creation, purchases, inquiries, and communications."
+    },
+    {
+      "type": "p",
+      "text": "Automatically from your device and browser when you use our Services, via cookies and similar technologies described in Section 4."
+    },
+    {
+      "type": "p",
+      "text": "From our service providers, including analytics platforms, advertising networks, and customer relationship management systems."
+    },
+    {
+      "type": "p",
+      "text": "From third-party platforms and data partners, including social media platforms when you interact with our advertising, and business data providers."
+    },
+    {
+      "type": "p",
+      "text": "From publicly available sources, including business directories and public records."
+    },
+    {
+      "type": "h",
+      "text": "8. HOW WE RETAIN YOUR INFORMATION"
+    },
+    {
+      "type": "p",
+      "text": "We retain personal information for as long as reasonably necessary to fulfill the purposes described in this Policy, unless a longer retention period is required or permitted by law. The retention periods outlined in Section 3 apply to each category of personal information."
+    },
+    {
+      "type": "li",
+      "text": "In determining retention periods, we consider: the nature and sensitivity of the information; our legal obligations; the purposes for which we collected it; whether we can achieve those purposes by other means; and the potential risk of harm from unauthorized use or disclosure."
+    },
+    {
+      "type": "p",
+      "text": "At the end of the applicable retention period, personal information will be securely deleted, destroyed, or de-identified. We maintain a confidential record of deletion requests in accordance with the CCPA."
+    },
+    {
+      "type": "h",
+      "text": "9. HOW WE PROTECT YOUR INFORMATION"
+    },
+    {
+      "type": "p",
+      "text": "We implement and maintain reasonable administrative, technical, and physical safeguards designed to protect your personal information from unauthorized access, use, disclosure, alteration, or destruction. These measures include encryption of data in transit and at rest, access controls, regular security assessments, and vendor security requirements."
+    },
+    {
+      "type": "p",
+      "text": "No method of electronic transmission or storage is completely secure. While we work diligently to protect your information, we cannot guarantee absolute security. If we become aware of a data breach that triggers notification obligations under applicable law, we will notify you as required."
+    },
+    {
+      "type": "p",
+      "text": "You are also responsible for protecting the security of your account credentials. Do not share your password with others, and notify us immediately if you believe your account has been compromised."
+    },
+    {
+      "type": "h",
+      "text": "10. YOUR CALIFORNIA PRIVACY RIGHTS"
+    },
+    {
+      "type": "p",
+      "text": "This section applies to California residents and provides disclosures required by the California Consumer Privacy Act (\"CCPA\"), as amended by the California Privacy Rights Act (\"CPRA\"), and the California Invasion of Privacy Act (\"CIPA\"). Terms used in this section have the meanings defined under those laws."
+    },
+    {
+      "type": "h",
+      "text": "A. Your CCPA Rights"
+    },
+    {
+      "type": "p",
+      "text": "As a California resident, you have the following rights regarding your personal information:"
+    },
+    {
+      "type": "li",
+      "text": "Right to Know (Access): You may request disclosure of the categories and specific pieces of personal information we have collected about you, the categories of sources, our business or commercial purposes for collecting it, and the categories of third parties we shared it with. You may make up to two requests in any 12-month period."
+    },
+    {
+      "type": "li",
+      "text": "Right to Data Portability: As part of your right to know, you may request a copy of the specific pieces of personal information we collected about you in a readily usable, portable format."
+    },
+    {
+      "type": "li",
+      "text": "Right to Deletion: You may request that we delete personal information we collected from you, subject to certain exceptions (e.g., where retention is necessary to complete a transaction, comply with law, or ensure security)."
+    },
+    {
+      "type": "li",
+      "text": "Right to Correction: You may request that we correct inaccurate personal information we maintain about you."
+    },
+    {
+      "type": "li",
+      "text": "Right to Opt Out of Sale or Sharing: You may direct us to stop selling or sharing your personal information with third parties for cross-context behavioral advertising. See \"How to Opt Out\" below."
+    },
+    {
+      "type": "li",
+      "text": "Right to Limit Sensitive Personal Information: As described in Section 3, we do not use sensitive personal information beyond the CCPA's Permitted SPI Purposes, so this right is not currently applicable."
+    },
+    {
+      "type": "li",
+      "text": "Right to Non-Discrimination: We will not discriminate against you for exercising your CCPA rights. We will not deny you goods or services, charge different prices, or provide a different level of quality because you exercised your rights."
+    },
+    {
+      "type": "h",
+      "text": "B. Personal Information Sales and Sharing Disclosure"
+    },
+    {
+      "type": "p",
+      "text": "In the preceding 12 months, we have shared (and may have sold) the following categories of personal information with third-party advertising and analytics partners for cross-context behavioral advertising purposes: Identifiers (Category A), Internet or Network Activity (Category F), and Geolocation Data (Category G)."
+    },
+    {
+      "type": "p",
+      "text": "The third parties who received this information include the advertising networks, analytics providers, and marketing platforms identified in Section 4. This sharing occurred automatically upon page load, prior to any user interaction, through the third-party tracking technologies described in Section 4."
+    },
+    {
+      "type": "p",
+      "text": "We do not knowingly sell or share the personal information of consumers we know are under 16 years of age."
+    },
+    {
+      "type": "h",
+      "text": "C. How to Opt Out of Sale or Sharing"
+    },
+    {
+      "type": "p",
+      "text": "To opt out of the sale or sharing of your personal information, you may:"
+    },
+    {
+      "type": "p",
+      "text": "Click \"Do Not Sell or Share My Personal Information\" in the footer of our website."
+    },
+    {
+      "type": "p",
+      "text": "Use a Global Privacy Control (GPC) signal. We honor browser-based GPC signals as a valid opt-out request. When we detect a GPC signal from your browser, we will process it as a request to opt out of the sale and sharing of your personal information."
+    },
+    {
+      "type": "p",
+      "text": "Submit a request by email to data.privacy@sunhub.com."
+    },
+    {
+      "type": "p",
+      "text": "We will process your opt-out request within 15 business days. We will notify our service providers, contractors, and downstream third parties of your request. We will not ask you to reauthorize the sale or sharing of your personal information for at least 12 months after you opt out."
+    },
+    {
+      "type": "h",
+      "text": "D. How to Exercise Your Other Rights"
+    },
+    {
+      "type": "p",
+      "text": "To exercise your rights to know, delete, or correct, please submit a verifiable request by:"
+    },
+    {
+      "type": "li",
+      "text": "Emailing us at: data.privacy@sunhub.com"
+    },
+    {
+      "type": "li",
+      "text": "Calling us at: (800) 409-9172"
+    },
+    {
+      "type": "li",
+      "text": "Visiting: https://www.sunhub.com/contact-us"
+    },
+    {
+      "type": "p",
+      "text": "We will confirm receipt of your request within 10 business days and provide a substantive response within 45 calendar days. If we need additional time (up to another 45 calendar days), we will notify you of the extension and the reason. We will verify your identity before processing your request. You may designate an authorized agent to submit requests on your behalf; we may require written authorization from you confirming the agent's authority."
+    },
+    {
+      "type": "h",
+      "text": "E. CIPA Notice"
+    },
+    {
+      "type": "p",
+      "text": "The California Invasion of Privacy Act (Cal. Penal Code § 638.51) restricts the installation or use of pen register processes, technologies that capture addressing or signaling information from electronic communications without a court order or the user's informed, specific consent. The third-party tracking technologies described in Section 4 may, depending on their technical operation, function as pen register processes under CIPA by capturing IP addresses and device/browser identifiers transmitted as part of HTTP requests when you visit our website."
+    },
+    {
+      "type": "p",
+      "text": "We are committed to obtaining your informed consent before deploying non-essential tracking technologies. Through our consent management platform (where deployed), you can accept or reject non-essential tracking technologies before they execute. Essential/operational technologies required to render the website may still operate, as they are necessary to provide the service you requested."
+    },
+    {
+      "type": "h",
+      "text": "F. Shine the Light"
+    },
+    {
+      "type": "p",
+      "text": "California Civil Code § 1798.83 (\"Shine the Light\") permits California residents to request information regarding our disclosure of personal information to third parties for their direct marketing purposes. We do not disclose personal information to third parties for their own direct marketing purposes without your consent. For questions about this, contact us at data.privacy@sunhub.com."
+    },
+    {
+      "type": "h",
+      "text": "11. NOTICE FOR EEA, UK, AND SWITZERLAND RESIDENTS"
+    },
+    {
+      "type": "p",
+      "text": "This section applies to individuals located in the European Economic Area (EEA), the United Kingdom, and Switzerland and provides information required by the General Data Protection Regulation (GDPR) and equivalent laws."
+    },
+    {
+      "type": "h",
+      "text": "A. Data Controller"
+    },
+    {
+      "type": "p",
+      "text": "SUNHUB, LLC, located at 1925 St Clair Ave NE, Cleveland, OH, 44114, is the data controller responsible for your personal information."
+    },
+    {
+      "type": "h",
+      "text": "B. Legal Bases for Processing"
+    },
+    {
+      "type": "p",
+      "text": "We process your personal information on the following legal grounds:"
+    },
+    {
+      "type": "li",
+      "text": "Contractual Necessity: To perform our contract with you or to take steps at your request before entering into a contract."
+    },
+    {
+      "type": "li",
+      "text": "Legitimate Interests: For analytics, fraud prevention, security, marketing (where balanced against your rights), and improving our Services."
+    },
+    {
+      "type": "li",
+      "text": "Legal Obligation: To comply with applicable laws and regulatory requirements."
+    },
+    {
+      "type": "li",
+      "text": "Consent: Where you have given your explicit consent, such as for non-essential cookies and marketing communications. You may withdraw consent at any time without affecting the lawfulness of processing before withdrawal."
+    },
+    {
+      "type": "h",
+      "text": "C. Your GDPR Rights"
+    },
+    {
+      "type": "li",
+      "text": "You have the right to: access your personal information; correct inaccurate data; request erasure; restrict processing; object to processing based on legitimate interests or for direct marketing; data portability; and to withdraw consent at any time. You also have the right to lodge a complaint with your local supervisory authority (for EEA residents: your national data protection authority; for UK residents: the ICO at ico.org.uk; for Switzerland: the FDPIC at edoeb.admin.ch)."
+    },
+    {
+      "type": "h",
+      "text": "D. International Data Transfers"
+    },
+    {
+      "type": "p",
+      "text": "We are based in the United States. When we transfer your personal information outside the EEA, UK, or Switzerland, we rely on appropriate transfer mechanisms, such as the European Commission's Standard Contractual Clauses, to ensure your information receives adequate protection."
+    },
+    {
+      "type": "h",
+      "text": "E. How to Exercise Your Rights"
+    },
+    {
+      "type": "p",
+      "text": "To exercise any of your rights, contact us using the information in Section 15. We will respond within one month. We may extend this period by two additional months for complex or multiple requests, with notice."
+    },
+    {
+      "type": "h",
+      "text": "12. ADDITIONAL US STATE PRIVACY RIGHTS"
+    },
+    {
+      "type": "p",
+      "text": "Residents of Colorado, Connecticut, Virginia, Texas, Oregon, Montana, and other states with comprehensive privacy laws may have rights similar to those described in Section 10, including rights to access, correct, delete, and opt out of targeted advertising and profiling. To exercise these rights, contact us using the information in Section 15. We will not discriminate against you for exercising your rights. Appeals may be submitted through the same contact channels."
+    },
+    {
+      "type": "p",
+      "text": "We do not sell personal data or process it for targeted advertising in ways that require opt-in consent under these state laws without first providing the required notice and, where applicable, obtaining consent."
+    },
+    {
+      "type": "h",
+      "text": "13. CHILDREN'S PRIVACY"
+    },
+    {
+      "type": "p",
+      "text": "Our Services are not directed to children under the age of 13, and we do not knowingly collect personal information from children under 13. If you are under 13, please do not use our Services or provide any information to us."
+    },
+    {
+      "type": "p",
+      "text": "If we learn that we have inadvertently collected personal information from a child under 13 without verified parental consent, we will promptly delete that information. If you believe we may have collected information from a child under 13, please contact us at data.privacy@sunhub.com."
+    },
+    {
+      "type": "h",
+      "text": "14. CHANGES TO THIS PRIVACY POLICY"
+    },
+    {
+      "type": "p",
+      "text": "We may update this Privacy Policy from time to time to reflect changes in our practices, technology, or legal requirements. When we make material changes, we will update the \"Last Updated\" date at the top of this Policy and, where required by law, provide notice to you through the Services or by other means. We encourage you to review this Policy periodically."
+    },
+    {
+      "type": "p",
+      "text": "Your continued use of our Services after the effective date of any updated Policy constitutes your acknowledgment of the changes."
+    },
+    {
+      "type": "h",
+      "text": "15. HOW TO CONTACT US"
+    },
+    {
+      "type": "p",
+      "text": "If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:"
+    },
+    {
+      "type": "p",
+      "text": "Email: data.privacy@sunhub.com"
+    },
+    {
+      "type": "p",
+      "text": "Phone: (800) 409-9172"
+    },
+    {
+      "type": "p",
+      "text": "Online: https://www.sunhub.com/contact-us"
+    },
+    {
+      "type": "p",
+      "text": "Mail: SUNHUB, LLC\nAttn: Legal / Privacy, 1925 St Clair Ave NE, Cleveland, OH, 44114"
+    },
+    {
+      "type": "p",
+      "text": "If you need this Privacy Policy in an alternative format due to a disability, please contact us at the email or phone number above."
+    }
+  ]
+}

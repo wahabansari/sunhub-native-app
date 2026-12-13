@@ -28,7 +28,7 @@ function Stars({ value, size = 14 }: { value: number; size?: number }) {
   );
 }
 
-function ReviewForm({ uuid, existing }: { uuid: string; existing: Review | null }) {
+export function ReviewForm({ uuid, existing }: { uuid: string; existing: Review | null }) {
   const submit = useSubmitReview(uuid);
   const [rating, setRating] = useState(existing?.rating ?? 0);
   const [comment, setComment] = useState(existing?.comment ?? '');

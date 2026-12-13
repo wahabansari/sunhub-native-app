@@ -29,6 +29,7 @@ function linesOf(row: Record<string, unknown>): OrderLine[] {
   return entries.map((entry) => ({
     name: stringValue(recordFrom(entry.item).name) || stringValue(entry.name, 'Item'),
     qty: Math.max(1, numberValue(entry.qty ?? entry.quantity, 1)),
+    productId: stringValue(recordFrom(entry.item).uuid) || undefined,
   }));
 }
 
