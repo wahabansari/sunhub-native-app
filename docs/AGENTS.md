@@ -56,6 +56,21 @@ empty states, error states, and the tests that will prove the behavior. Keep
 that contract in the relevant docs when the work introduces a reusable API or
 architecture rule.
 
+## Spec-driven changes (OpenSpec)
+
+`openspec/specs/` records how the app behaves today, one folder per capability, and
+`openspec/backlog.md` lists what is not built yet. For a new feature or a behaviour change:
+
+1. `/openspec-propose "<idea>"` writes a proposal, spec changes, design and tasks under
+   `openspec/changes/<name>/`. Review them before any code.
+2. `/openspec-apply-change` implements the tasks.
+3. `/openspec-archive-change` merges the spec changes into `openspec/specs/`.
+
+`/openspec-explore` is for thinking an idea through first. Small fixes that change no
+behaviour need no proposal. The CLI is installed per machine:
+`npm install -g @fission-ai/openspec@2.3.0`; check the specs with
+`openspec validate --specs --strict`.
+
 ## Read installed documentation first
 
 Expo and React Native change between releases. Before using an Expo, EAS, or

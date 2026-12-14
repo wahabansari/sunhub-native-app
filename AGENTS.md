@@ -56,7 +56,7 @@ npx expo install <package>  # always use for Expo dependencies
 npm run typecheck
 npm run lint
 npm run format:check
-npm test -- --runInBand
+npm test
 npm run verify              # all checks
 ```
 

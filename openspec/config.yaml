@@ -1,0 +1,30 @@
+schema: spec-driven
+
+context: |
+  Sunhub mobile app (Expo / React Native, Expo Router, NativeWind, TanStack Query).
+  Read docs/AGENTS.md before changing code; it wins over anything here.
+
+  - The web app at D:\Sunhub\sunhub3.0 is a read-only reference for flows and API
+    contracts. Re-implement natively; never copy its code or secrets. Do not invent
+    endpoints or response shapes.
+  - Approved mobile design (match it):
+    https://claude.ai/artifact/QTQhX2vLgRozkGu5yVvcbm
+  - Out of scope: seller create, edit, bulk edit and duplicate forms for products and
+    deals. Further chat work is deferred until everything else is done.
+  - Screens not built yet are listed in openspec/backlog.md.
+  - Handwritten source and test files stay at or below 300 lines; files and folders use
+    kebab-case. Shared state uses React context, not a state library.
+  - EXPO_PUBLIC_* values are bundled and public. Never put secrets in them.
+  - `npm run verify` must pass. Ask before starting the Expo dev server or a device.
+
+rules:
+  proposal:
+    - State what is out of scope.
+    - Name the web reference files and endpoint contracts the change relies on.
+  specs:
+    - Describe behaviour a person can observe, not components or libraries.
+  design:
+    - Record loading, empty, error and signed-out behaviour for every new screen.
+  tasks:
+    - Write the failing test before the implementation task it covers.
+    - End with npm run verify and updating the matching file in docs/.
