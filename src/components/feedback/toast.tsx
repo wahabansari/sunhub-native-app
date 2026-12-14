@@ -8,18 +8,35 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { Text, View } from 'react-native';
-import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
+import { Pressable, Text, View } from 'react-native';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icons/icon';
+import { colors } from '@/theme/tokens';
 
 type Tone = 'success' | 'error' | 'info';
-type Toast = { id: number; message: string; tone: Tone };
+export type ToastAction = { label: string; onPress: () => void };
+type Toast = { id: number; message: string; tone: Tone; action?: ToastAction };
 
-const VISIBLE_MS = 2400;
+const VISIBLE_MS = 2600;
+/** Longer when there is something to read carefully or to tap. */
+const LONG_VISIBLE_MS = 3600;
+/** Clears the sticky button bar that detail, cart and checkout screens keep at the bottom. */
+const BOTTOM_OFFSET = 84;
 
-type ToastApi = { show: (message: string, tone?: Tone) => void };
+const TONES: Record<Tone, { pill: string; badge: string; icon: string; text: string }> = {
+  success: { pill: 'border-border bg-white', badge: 'bg-chip', icon: colors.ink, text: 'text-ink' },
+  error: {
+    pill: 'border-[#FECACA] bg-[#FEF2F2]',
+    badge: 'bg-danger',
+    icon: '#FFFFFF',
+    text: 'text-danger',
+  },
+  info: { pill: 'border-send bg-send', badge: 'bg-white', icon: colors.send, text: 'text-white' },
+};
+
+type ToastApi = { show: (message: string, tone?: Tone, action?: ToastAction) => void };
 
 const ToastContext = createContext<ToastApi | null>(null);
 
@@ -29,44 +46,75 @@ export function useToast(): ToastApi {
   return context;
 }
 
-function ToastView({ toast }: { toast: Toast }) {
+function ToastView({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }) {
   const insets = useSafeAreaInsets();
-  const failed = toast.tone === 'error';
-  const background = failed ? 'bg-danger' : toast.tone === 'info' ? 'bg-send' : 'bg-ink';
+  const tone = TONES[toast.tone];
+  const { action } = toast;
 
   return (
     <View
-      pointerEvents="none"
-      className="absolute inset-x-0 items-center px-md"
-      style={{ bottom: insets.bottom + 20 }}
+      pointerEvents="box-none"
+      className="absolute inset-x-0 px-md"
+      style={{ bottom: insets.bottom + BOTTOM_OFFSET }}
     >
-      <Animated.View
-        entering={FadeInDown.duration(220)}
-        exiting={FadeOutDown.duration(180)}
-        accessibilityRole="alert"
-        accessibilityLiveRegion="polite"
-        className={`max-w-full flex-row items-center gap-[8px] rounded-full px-[16px] py-[11px] ${
-          background
-        }`}
-      >
-        <Icon name={failed ? 'close' : 'check'} size={16} color="#FFFFFF" strokeWidth={2.6} />
-        <Text className="shrink font-inter-medium text-[13.5px] text-white">{toast.message}</Text>
+      {/* Classes stay on plain views: the animated wrapper only moves them. */}
+      <Animated.View entering={FadeInDown.duration(220)}>
+        <View
+          accessibilityRole="alert"
+          accessibilityLiveRegion="polite"
+          className={`min-h-[48px] flex-row items-center gap-[10px] rounded-full border px-[8px] py-[6px] shadow-md ${tone.pill}`}
+        >
+          <View
+            className={`h-[30px] w-[30px] items-center justify-center rounded-full ${tone.badge}`}
+          >
+            <Icon
+              name={toast.tone === 'error' ? 'close' : 'check'}
+              size={16}
+              color={tone.icon}
+              strokeWidth={2.6}
+            />
+          </View>
+          <Text className={`flex-1 pr-[4px] font-inter-medium text-[14px] ${tone.text}`}>
+            {toast.message}
+          </Text>
+          {action ? (
+            <Pressable
+              onPress={() => {
+                onDismiss();
+                action.onPress();
+              }}
+              hitSlop={8}
+              accessibilityRole="button"
+              className="h-[34px] items-center justify-center rounded-full px-[14px] active:bg-chip"
+            >
+              <Text className="font-poppins-semibold text-[13px] text-[#1D4ED8]">
+                {action.label}
+              </Text>
+            </Pressable>
+          ) : null}
+        </View>
       </Animated.View>
     </View>
   );
 }
 
-/** One short message at a time, shown above the screen and gone after a couple of seconds. */
+/** One short message at a time, shown above the screen and gone after a few seconds. */
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<Toast | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const counter = useRef(0);
 
-  const show = useCallback((message: string, tone: Tone = 'success') => {
+  const dismiss = useCallback(() => {
+    if (timer.current) clearTimeout(timer.current);
+    setToast(null);
+  }, []);
+
+  const show = useCallback((message: string, tone: Tone = 'success', action?: ToastAction) => {
     if (timer.current) clearTimeout(timer.current);
     counter.current += 1;
-    setToast({ id: counter.current, message, tone });
-    timer.current = setTimeout(() => setToast(null), VISIBLE_MS);
+    setToast({ id: counter.current, message, tone, action });
+    const visibleFor = tone === 'error' || action ? LONG_VISIBLE_MS : VISIBLE_MS;
+    timer.current = setTimeout(() => setToast(null), visibleFor);
   }, []);
 
   useEffect(
@@ -81,7 +129,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={api}>
       {children}
-      {toast ? <ToastView key={toast.id} toast={toast} /> : null}
+      {toast ? <ToastView key={toast.id} toast={toast} onDismiss={dismiss} /> : null}
     </ToastContext.Provider>
   );
 }

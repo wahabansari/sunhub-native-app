@@ -1,10 +1,10 @@
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 
 import { SubmitButton } from '@/components/forms/submit-button';
 import { Icon } from '@/components/icons/icon';
 import { Bone, SkeletonPulse } from '@/components/motion/bone';
+import { useSignInGate } from '@/contexts/sign-in-gate/sign-in-gate-context';
 import { useAuth } from '@/hooks/use-auth';
 import { useMyReview, useProductReviews, useSubmitReview } from '@/hooks/use-reviews';
 import { MAX_COMMENT_LENGTH, type Review } from '@/services/reviews/review-service';
@@ -74,7 +74,7 @@ export function ReviewForm({ uuid, existing }: { uuid: string; existing: Review 
 
 /** Ratings and reviews for a product, with a form for signed-in buyers to add or edit their own. */
 export function ReviewsSection({ uuid }: { uuid: string }) {
-  const router = useRouter();
+  const { ask } = useSignInGate();
   const { state } = useAuth();
   const reviews = useProductReviews(uuid);
   const mine = useMyReview(uuid);
@@ -127,9 +127,7 @@ export function ReviewsSection({ uuid }: { uuid: string }) {
       ) : (
         <Pressable
           onPress={() =>
-            signedIn
-              ? setWriting(true)
-              : router.push({ pathname: '/login', params: { redirect: `/products/${uuid}` } })
+            signedIn ? setWriting(true) : ask('Sign in to write a review.', `/products/${uuid}`)
           }
           hitSlop={8}
           accessibilityRole="button"

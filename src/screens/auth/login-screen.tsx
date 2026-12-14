@@ -109,7 +109,8 @@ export function LoginScreen() {
       </Pressable>
       {state.error ? (
         <FormBanner
-          tone="info"
+          // Unverified is not a wrong password: it has a way forward, so it stays informational.
+          tone={unverified ? 'info' : 'error'}
           message={state.error}
           action={
             unverified && email && password

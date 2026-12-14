@@ -8,6 +8,7 @@ import { Icon } from '@/components/icons/icon';
 import { EmptyState } from '@/components/listing/empty-state';
 import { ListingHeader } from '@/components/listing/listing-header';
 import { Bone, SkeletonPulse } from '@/components/motion/bone';
+import { FadeSwap } from '@/components/motion/fade-swap';
 import { PressableScale } from '@/components/motion/pressable-scale';
 import { toUserMessage } from '@/errors';
 import { useGoBack } from '@/hooks/use-go-back';
@@ -107,30 +108,32 @@ export function BrandsScreen() {
         />
       ) : null}
       {brands.data ? (
-        <FlatList
-          data={rows}
-          numColumns={COLUMNS}
-          keyExtractor={(brand) => brand.id}
-          showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
-          initialNumToRender={15}
-          windowSize={7}
-          columnWrapperStyle={{ gap: 10, paddingHorizontal: 16 }}
-          contentContainerStyle={{ rowGap: 10, paddingBottom: insets.bottom + 24 }}
-          ListEmptyComponent={
-            <EmptyState title="No brands found" message="Try a different name." />
-          }
-          renderItem={({ item }) =>
-            item.name ? (
-              <BrandTile
-                brand={item}
-                onPress={() => router.push({ pathname: '/products', params: { brand: item.id } })}
-              />
-            ) : (
-              <View className="flex-1" />
-            )
-          }
-        />
+        <FadeSwap>
+          <FlatList
+            data={rows}
+            numColumns={COLUMNS}
+            keyExtractor={(brand) => brand.id}
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            initialNumToRender={15}
+            windowSize={7}
+            columnWrapperStyle={{ gap: 10, paddingHorizontal: 16 }}
+            contentContainerStyle={{ rowGap: 10, paddingBottom: insets.bottom + 24 }}
+            ListEmptyComponent={
+              <EmptyState title="No brands found" message="Try a different name." />
+            }
+            renderItem={({ item }) =>
+              item.name ? (
+                <BrandTile
+                  brand={item}
+                  onPress={() => router.push({ pathname: '/products', params: { brand: item.id } })}
+                />
+              ) : (
+                <View className="flex-1" />
+              )
+            }
+          />
+        </FadeSwap>
       ) : null}
     </View>
   );

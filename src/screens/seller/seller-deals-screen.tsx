@@ -11,7 +11,7 @@ import { AccountPage } from '@/screens/account/account-page';
 import { colors } from '@/theme/tokens';
 import type { SellerDeal } from '@/types/seller';
 import { formatDate } from '@/utils/dates';
-import { formatPerWatt } from '@/utils/home-format';
+import { formatMoney, formatPerWatt } from '@/utils/home-format';
 
 const SEARCH_DELAY_MS = 400;
 
@@ -34,7 +34,9 @@ function DealCard({ deal }: { deal: SellerDeal }) {
           {deal.offerCount === 1 ? 'offer' : 'offers'}
         </Text>
         {deal.price ? (
-          <Text className="font-inter-bold text-[14px] text-ink">{formatPerWatt(deal.price)}</Text>
+          <Text className="font-inter-bold text-[14px] text-ink">
+            {deal.perWatt ? `${formatPerWatt(deal.price)}/W` : formatMoney(deal.price)}
+          </Text>
         ) : null}
       </View>
       <View className="flex-row items-center gap-[20px] pt-[4px]">

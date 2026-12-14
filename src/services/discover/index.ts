@@ -11,6 +11,7 @@ export const discoverService = createDiscoverService(
   apiClient,
   createAuthedSender(apiClient, session),
   brokerApiClient,
+  async () => (await session.read())?.accessToken ?? null,
 );
 
 export const requestService = createRequestService(apiClient, session);

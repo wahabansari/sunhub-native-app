@@ -10,6 +10,7 @@ import {
 } from '@/components/listing/detail-parts';
 import { EmptyState, LoadingState } from '@/components/listing/empty-state';
 import { ListingHeader } from '@/components/listing/listing-header';
+import { FadeSwap } from '@/components/motion/fade-swap';
 import { useDealDetail } from '@/hooks/use-deal-detail';
 import { useGoBack } from '@/hooks/use-go-back';
 import { useStartChat } from '@/hooks/use-trader';
@@ -182,7 +183,11 @@ export function DealDetailScreen({ listingId }: { listingId: string }) {
           onAction={goBack}
         />
       ) : null}
-      {deal ? <DealBody key={`${deal.id}:${isPlaceholder}`} deal={deal} /> : null}
+      {deal ? (
+        <FadeSwap>
+          <DealBody key={`${deal.id}:${isPlaceholder}`} deal={deal} />
+        </FadeSwap>
+      ) : null}
     </View>
   );
 }

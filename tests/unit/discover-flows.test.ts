@@ -93,6 +93,27 @@ describe('storefront directory', () => {
 });
 
 describe('exclusive deals', () => {
+  it('asks with the session token so a signed-in user gets prices', async () => {
+    const broker = { request: vi.fn().mockResolvedValue({ data: [] }) };
+    const service = createDiscoverService(
+      { request: vi.fn() } as never,
+      vi.fn() as never,
+      broker as never,
+      async () => 'tok',
+    );
+    await service.listExclusiveDeals('panels');
+    expect(broker.request).toHaveBeenCalledWith(expect.objectContaining({ token: 'tok' }));
+  });
+
+  it('shows no discount when the price is withheld', async () => {
+    const broker = {
+      request: vi.fn().mockResolvedValue({ data: [{ listing_id: 'L1', msrp: 17 }] }),
+    };
+    const service = createDiscoverService({} as never, vi.fn() as never, broker as never);
+    const [deal] = await service.listExclusiveDeals('panels');
+    expect(deal?.compareAt).toBeUndefined();
+  });
+
   it('opens a deal by its listing id, not the row id', async () => {
     const api = { request: vi.fn() };
     const broker = {

@@ -6,6 +6,7 @@ import { EmptyState } from '@/components/listing/empty-state';
 import { ListingHeader } from '@/components/listing/listing-header';
 import { RemoteImage } from '@/components/media/remote-image';
 import { Bone, SkeletonPulse } from '@/components/motion/bone';
+import { FadeSwap } from '@/components/motion/fade-swap';
 import { useEvents } from '@/hooks/use-content';
 import { useGoBack } from '@/hooks/use-go-back';
 import type { SunhubEvent } from '@/services/content/content-service';
@@ -82,21 +83,23 @@ export function EventsScreen() {
         />
       ) : null}
       {!isLoading && !error ? (
-        <FlatList
-          data={events}
-          keyExtractor={(event) => event.id}
-          renderItem={({ item }) => <EventCard event={item} />}
-          refreshing={isRefreshing}
-          onRefresh={retry}
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: insets.bottom + 24 }}
-          ListEmptyComponent={
-            <EmptyState
-              title="No upcoming events"
-              message="Check back soon for webinars and demos."
-            />
-          }
-        />
+        <FadeSwap>
+          <FlatList
+            data={events}
+            keyExtractor={(event) => event.id}
+            renderItem={({ item }) => <EventCard event={item} />}
+            refreshing={isRefreshing}
+            onRefresh={retry}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: insets.bottom + 24 }}
+            ListEmptyComponent={
+              <EmptyState
+                title="No upcoming events"
+                message="Check back soon for webinars and demos."
+              />
+            }
+          />
+        </FadeSwap>
       ) : null}
     </View>
   );

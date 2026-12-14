@@ -4,6 +4,7 @@ import { View } from 'react-native';
 
 import { ListingHeader } from '@/components/listing/listing-header';
 import { ModeBar } from '@/components/listing/mode-bar';
+import { FadeSwap } from '@/components/motion/fade-swap';
 import { useCartAction } from '@/hooks/use-cart-action';
 import { useGoBack } from '@/hooks/use-go-back';
 import type { ListingMode } from '@/types/listing';
@@ -41,9 +42,7 @@ export function MarketplaceScreen({ initialMode }: { initialMode: ListingMode })
         activeFilterCount={pane.filterCount}
         onOpenFilters={pane.openFilters}
       />
-      <View key={mode} className="flex-1">
-        {pane.grid}
-      </View>
+      <FadeSwap key={mode}>{pane.grid}</FadeSwap>
       {pane.sheet}
     </View>
   );

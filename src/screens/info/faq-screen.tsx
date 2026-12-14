@@ -6,6 +6,7 @@ import { Icon } from '@/components/icons/icon';
 import { EmptyState } from '@/components/listing/empty-state';
 import { ListingHeader } from '@/components/listing/listing-header';
 import { Bone, SkeletonPulse } from '@/components/motion/bone';
+import { FadeSwap } from '@/components/motion/fade-swap';
 import { useFaqs } from '@/hooks/use-content';
 import { useGoBack } from '@/hooks/use-go-back';
 import { colors } from '@/theme/tokens';
@@ -99,7 +100,7 @@ export function FaqScreen() {
         />
       ) : null}
       {categories.length ? (
-        <>
+        <FadeSwap>
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -149,7 +150,7 @@ export function FaqScreen() {
               />
             )}
           </ScrollView>
-        </>
+        </FadeSwap>
       ) : null}
     </View>
   );

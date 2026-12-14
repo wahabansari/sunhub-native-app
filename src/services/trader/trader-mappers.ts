@@ -1,5 +1,6 @@
 import {
   idValue,
+  isPerWatt,
   isRecord,
   numberValue,
   pageInfo,
@@ -30,6 +31,7 @@ export function normalizeOffers(payload: unknown): TraderPage<TraderOffer> {
       listingId,
       title: stringValue(listing.title ?? row.title, 'Deal'),
       price: price > 0 ? price : undefined,
+      perWatt: isPerWatt(listing.listing_type ?? row.listing_type),
       status: stringValue(listing.status ?? row.status),
       updatedAt:
         stringValue(listing.offer_updated_date ?? row.offer_updated_date ?? listing.createdAt) ||

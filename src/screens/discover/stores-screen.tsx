@@ -37,7 +37,7 @@ function useStoreActions() {
         router.push({ pathname: '/storefront/[sellerId]', params: { sellerId: store.sellerId } })
       }
       onToggleSave={() =>
-        requireAuth('Saved stores', () => {
+        requireAuth('Sign in to save stores and find them again later.', () => {
           if (!toggle.isPending) {
             toggle.mutate({ storeId: store.id, wasSaved: savedIds.has(store.id) });
           }
@@ -71,7 +71,10 @@ export function StoresScreen() {
           {
             icon: 'heart',
             label: 'Saved stores',
-            onPress: () => requireAuth('Saved stores', () => router.push('/account/saved-stores')),
+            onPress: () =>
+              requireAuth('Sign in to see your saved stores.', () =>
+                router.push('/account/saved-stores'),
+              ),
           },
         ]}
       />

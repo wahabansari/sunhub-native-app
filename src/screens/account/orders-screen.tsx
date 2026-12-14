@@ -8,6 +8,8 @@ import type { OrderSummary } from '@/types/account';
 import { formatDate } from '@/utils/dates';
 import { formatMoney } from '@/utils/home-format';
 
+import { AccountPage } from './account-page';
+
 const VISIBLE_LINES = 2;
 
 function OrderCard({ order }: { order: OrderSummary }) {
@@ -57,6 +59,14 @@ function OrderCard({ order }: { order: OrderSummary }) {
 
 /** Buyer: the orders placed from this account. */
 export function OrdersScreen() {
+  return (
+    <AccountPage title="My purchases" role="buyer">
+      <OrderList />
+    </AccountPage>
+  );
+}
+
+function OrderList() {
   const orders = useOrders();
 
   return (

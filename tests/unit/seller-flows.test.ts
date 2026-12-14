@@ -89,6 +89,14 @@ describe('payout account and Stripe link', () => {
 
 describe('seller deals and chat', () => {
   it('reads deal rows with their offer counts and paging', () => {
+    const units = normalizeSellerDeals({
+      data: [
+        { listing_id: 'B1', listing_type: 'batteries', seller_price: 19550 },
+        { listing_id: 'P1', listing_type: 'panels', seller_price: 0.2 },
+      ],
+    });
+    expect(units.items.map((deal) => deal.perWatt)).toEqual([false, true]);
+
     const page = normalizeSellerDeals({
       data: [
         { listing_id: 'L1', title: 'Trina', seller_price: 0.2, status: 'Active', offers: [{}, {}] },

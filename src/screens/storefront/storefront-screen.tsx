@@ -9,6 +9,7 @@ import { EmptyState } from '@/components/listing/empty-state';
 import { ListingHeader } from '@/components/listing/listing-header';
 import { RemoteImage } from '@/components/media/remote-image';
 import { Bone, SkeletonPulse } from '@/components/motion/bone';
+import { FadeSwap } from '@/components/motion/fade-swap';
 import { Chips, ContactRow, ProjectCard } from '@/components/storefront/storefront-parts';
 import { useAuth } from '@/hooks/use-auth';
 import { useSavedStores, useToggleSavedStore } from '@/hooks/use-discover';
@@ -51,7 +52,7 @@ export function StorefrontScreen() {
   const isSaved = Boolean(data) && saved.stores.some((entry) => entry.id === data?.id);
 
   const toggleSaved = () =>
-    requireAuth('Saved stores', () => {
+    requireAuth('Sign in to save stores and find them again later.', () => {
       if (data && !toggle.isPending) toggle.mutate({ storeId: data.id, wasSaved: isSaved });
     });
   const website = data ? safeTrackingUrl(data.website) : undefined;
@@ -100,106 +101,108 @@ export function StorefrontScreen() {
           onAction={goBack}
         />
       ) : (
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ paddingBottom: insets.bottom + 28 }}
-        >
-          <View className="h-[150px] w-full bg-surface">
-            <RemoteImage uri={data.coverUrl} label="Storefront cover" iconSize={40} />
-          </View>
-          <View className="gap-[22px] px-md">
-            <View className="-mt-[34px] gap-[6px]">
-              <View className="h-[68px] w-[68px] items-center justify-center overflow-hidden rounded-full border-2 border-white bg-chip">
-                <RemoteImage uri={data.logoUrl} label="Storefront logo" iconSize={28} />
-              </View>
-              <Text className="font-poppins-semibold text-[20px] leading-[26px] text-ink">
-                {data.title || data.name}
-              </Text>
-              {data.subtitle ? (
-                <Text className="font-inter text-[13.5px] text-ink-soft">{data.subtitle}</Text>
-              ) : null}
+        <FadeSwap>
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={{ paddingBottom: insets.bottom + 28 }}
+          >
+            <View className="h-[150px] w-full bg-surface">
+              <RemoteImage uri={data.coverUrl} label="Storefront cover" iconSize={40} />
             </View>
-            {data.about ? (
-              <Section title="About">
-                <Text className="font-inter text-[14px] leading-[21px] text-ink-soft">
-                  {data.about}
+            <View className="gap-[22px] px-md">
+              <View className="-mt-[34px] gap-[6px]">
+                <View className="h-[68px] w-[68px] items-center justify-center overflow-hidden rounded-full border-2 border-white bg-chip">
+                  <RemoteImage uri={data.logoUrl} label="Storefront logo" iconSize={28} />
+                </View>
+                <Text className="font-poppins-semibold text-[20px] leading-[26px] text-ink">
+                  {data.title || data.name}
                 </Text>
+                {data.subtitle ? (
+                  <Text className="font-inter text-[13.5px] text-ink-soft">{data.subtitle}</Text>
+                ) : null}
+              </View>
+              {data.about ? (
+                <Section title="About">
+                  <Text className="font-inter text-[14px] leading-[21px] text-ink-soft">
+                    {data.about}
+                  </Text>
+                </Section>
+              ) : null}
+              {data.vision ? (
+                <Section title="Company vision">
+                  <Text className="font-inter text-[14px] leading-[21px] text-ink-soft">
+                    {data.vision}
+                  </Text>
+                </Section>
+              ) : null}
+              {data.services.length ? (
+                <Section title="Services">
+                  <Chips items={data.services} />
+                </Section>
+              ) : null}
+              {data.coverage.length ? (
+                <Section title="Coverage area">
+                  <Chips items={data.coverage} />
+                </Section>
+              ) : null}
+              <Section title="Contact">
+                <InfoCard>
+                  {phoneDigits ? (
+                    <ContactRow
+                      icon="phone"
+                      text={data.phone}
+                      onPress={() => open(`tel:${phoneDigits}`)}
+                    />
+                  ) : null}
+                  {isValidEmail(data.email) ? (
+                    <ContactRow
+                      icon="mail"
+                      text={data.email}
+                      onPress={() => open(`mailto:${data.email}`)}
+                    />
+                  ) : null}
+                  {website ? (
+                    <ContactRow icon="search" text={data.website} onPress={() => open(website)} />
+                  ) : null}
+                  {data.address ? <ContactRow icon="pin" text={data.address} /> : null}
+                </InfoCard>
               </Section>
-            ) : null}
-            {data.vision ? (
-              <Section title="Company vision">
-                <Text className="font-inter text-[14px] leading-[21px] text-ink-soft">
-                  {data.vision}
-                </Text>
-              </Section>
-            ) : null}
-            {data.services.length ? (
-              <Section title="Services">
-                <Chips items={data.services} />
-              </Section>
-            ) : null}
-            {data.coverage.length ? (
-              <Section title="Coverage area">
-                <Chips items={data.coverage} />
-              </Section>
-            ) : null}
-            <Section title="Contact">
-              <InfoCard>
-                {phoneDigits ? (
-                  <ContactRow
-                    icon="phone"
-                    text={data.phone}
-                    onPress={() => open(`tel:${phoneDigits}`)}
+              <Section title="Projects">
+                {isOwner ? (
+                  <SubmitButton
+                    label="Add project"
+                    variant="outline"
+                    onPress={() =>
+                      router.push({
+                        pathname: '/account/projects/[projectId]',
+                        params: { projectId: 'new' },
+                      })
+                    }
                   />
                 ) : null}
-                {isValidEmail(data.email) ? (
-                  <ContactRow
-                    icon="mail"
-                    text={data.email}
-                    onPress={() => open(`mailto:${data.email}`)}
+                {projects.isLoading ? <Bone className="h-[200px] w-full rounded-[16px]" /> : null}
+                {projects.error && !projects.projects.length ? (
+                  <Text className="font-inter text-[13.5px] text-muted">{projects.error}</Text>
+                ) : null}
+                {!projects.isLoading && !projects.error && !projects.projects.length ? (
+                  <Text className="font-inter text-[13.5px] text-muted">No projects yet.</Text>
+                ) : null}
+                {projects.projects.map((project) => (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    onPress={() =>
+                      router.push({
+                        pathname: '/project/[projectId]',
+                        params: { projectId: project.id },
+                      })
+                    }
                   />
-                ) : null}
-                {website ? (
-                  <ContactRow icon="search" text={data.website} onPress={() => open(website)} />
-                ) : null}
-                {data.address ? <ContactRow icon="pin" text={data.address} /> : null}
-              </InfoCard>
-            </Section>
-            <Section title="Projects">
-              {isOwner ? (
-                <SubmitButton
-                  label="Add project"
-                  variant="outline"
-                  onPress={() =>
-                    router.push({
-                      pathname: '/account/projects/[projectId]',
-                      params: { projectId: 'new' },
-                    })
-                  }
-                />
-              ) : null}
-              {projects.isLoading ? <Bone className="h-[200px] w-full rounded-[16px]" /> : null}
-              {projects.error && !projects.projects.length ? (
-                <Text className="font-inter text-[13.5px] text-muted">{projects.error}</Text>
-              ) : null}
-              {!projects.isLoading && !projects.error && !projects.projects.length ? (
-                <Text className="font-inter text-[13.5px] text-muted">No projects yet.</Text>
-              ) : null}
-              {projects.projects.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  onPress={() =>
-                    router.push({
-                      pathname: '/project/[projectId]',
-                      params: { projectId: project.id },
-                    })
-                  }
-                />
-              ))}
-            </Section>
-          </View>
-        </ScrollView>
+                ))}
+              </Section>
+            </View>
+          </ScrollView>
+        </FadeSwap>
       )}
     </View>
   );

@@ -9,7 +9,7 @@ import { AccountPage } from '@/screens/account/account-page';
 import type { OfferListKind } from '@/services/trader/trader-service';
 import type { TraderOffer, TraderRole } from '@/types/trader';
 import { formatDate } from '@/utils/dates';
-import { formatPerWatt } from '@/utils/home-format';
+import { formatMoney, formatPerWatt } from '@/utils/home-format';
 
 const BUYER_TABS: { kind: OfferListKind; label: string }[] = [
   { kind: 'bids', label: 'My bids' },
@@ -34,7 +34,9 @@ function OfferCard({ offer, role }: { offer: TraderOffer; role: TraderRole }) {
       <View className="flex-row items-center justify-between">
         <Text className="font-inter text-[12px] text-muted">{formatDate(offer.updatedAt)}</Text>
         {offer.price ? (
-          <Text className="font-inter-bold text-[14px] text-ink">{formatPerWatt(offer.price)}</Text>
+          <Text className="font-inter-bold text-[14px] text-ink">
+            {offer.perWatt ? `${formatPerWatt(offer.price)}/W` : formatMoney(offer.price)}
+          </Text>
         ) : null}
       </View>
       {offer.reason ? (

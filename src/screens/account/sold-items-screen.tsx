@@ -7,6 +7,8 @@ import type { SoldItem } from '@/types/account';
 import { formatDate } from '@/utils/dates';
 import { formatMoney } from '@/utils/home-format';
 
+import { AccountPage } from './account-page';
+
 function SaleCard({ sale }: { sale: SoldItem }) {
   return (
     <InfoCard>
@@ -37,6 +39,14 @@ function SaleCard({ sale }: { sale: SoldItem }) {
 
 /** Seller: orders this account has sold. */
 export function SoldItemsScreen() {
+  return (
+    <AccountPage title="Sold items" role="seller">
+      <SaleList />
+    </AccountPage>
+  );
+}
+
+function SaleList() {
   const sales = useSoldItems();
 
   return (

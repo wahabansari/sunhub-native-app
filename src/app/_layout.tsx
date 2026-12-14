@@ -8,12 +8,13 @@ import { Poppins_500Medium } from '@expo-google-fonts/poppins/500Medium';
 import { Poppins_600SemiBold } from '@expo-google-fonts/poppins/600SemiBold';
 import { useFonts } from 'expo-font';
 import Constants, { ExecutionEnvironment } from 'expo-constants';
-import { Stack } from 'expo-router';
+import { Stack, usePathname } from 'expo-router';
 import { hideAsync, preventAutoHideAsync, setOptions } from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useMemo, useState } from 'react';
 import { LogBox } from 'react-native';
 
+import { AccountPrompts } from '@/components/auth/account-prompts';
 import { AnimatedSplash } from '@/components/splash/animated-splash';
 import { AppReadyContext } from '@/contexts/app-ready/app-ready-context';
 import { AppProviders } from '@/providers/app-providers';
@@ -46,6 +47,8 @@ export default function RootLayout() {
   const [homeReady, setHomeReady] = useState(false);
   const [homeActive, setHomeActive] = useState(false);
   const [splashDone, setSplashDone] = useState(false);
+  // A link straight to another page never mounts home, so there is nothing to wait for.
+  const openedElsewhere = usePathname() !== '/';
 
   const reportHomeReady = useCallback(() => setHomeReady(true), []);
   const handleExitStart = useCallback(() => setHomeActive(true), []);
@@ -68,19 +71,27 @@ export default function RootLayout() {
     <AppProviders>
       <StatusBar style="dark" />
       <AppReadyContext.Provider value={readyValue}>
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            // Screens underneath stop re-rendering while another screen is on top of them.
-            freezeOnBlur: true,
-            animation: 'slide_from_right',
-            contentStyle: { backgroundColor: '#FFFFFF' },
-          }}
-        />
+        <AccountPrompts>
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              // Screens underneath stop re-rendering while another screen is on top of them.
+              freezeOnBlur: true,
+              animation: 'slide_from_right',
+              contentStyle: { backgroundColor: '#FFFFFF' },
+            }}
+          >
+            {/* Sign-in and search open over the current page rather than beside it. */}
+            <Stack.Screen name="login" options={{ animation: 'fade_from_bottom' }} />
+            <Stack.Screen name="register" options={{ animation: 'fade_from_bottom' }} />
+            <Stack.Screen name="search" options={{ animation: 'fade' }} />
+            <Stack.Screen name="order-confirmation" options={{ animation: 'fade' }} />
+          </Stack>
+        </AccountPrompts>
       </AppReadyContext.Provider>
       {splashDone ? null : (
         <AnimatedSplash
-          canExit={homeReady}
+          canExit={homeReady || openedElsewhere}
           onShown={handleSplashShown}
           onExitStart={handleExitStart}
           onDone={handleSplashDone}

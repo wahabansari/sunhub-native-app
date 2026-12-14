@@ -8,6 +8,8 @@ import { useSetProductActive } from '@/hooks/use-seller';
 import type { SellerListing } from '@/types/account';
 import { formatMoney } from '@/utils/home-format';
 
+import { AccountPage } from './account-page';
+
 function ListingCard({ listing }: { listing: SellerListing }) {
   const setActive = useSetProductActive();
 
@@ -60,6 +62,14 @@ function ListingCard({ listing }: { listing: SellerListing }) {
 
 /** Seller: the products this account sells. */
 export function ListingsScreen() {
+  return (
+    <AccountPage title="My listings" role="seller">
+      <MyListings />
+    </AccountPage>
+  );
+}
+
+function MyListings() {
   const listings = useMyListings();
 
   return (

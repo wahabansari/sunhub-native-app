@@ -136,6 +136,21 @@ A remote sign-out failure never leaves the local token on the device. If
 stays authenticated with a safe error. That is intentional: the app must not
 claim the local session is gone when it could not delete the token.
 
+The account screen asks "Sign out?" before calling `signOut()`.
+
+## Account prompts
+
+`components/auth/account-prompts.tsx` wraps the navigator and owns two bottom sheets:
+
+- **Sign in to continue**: shown to a guest who taps wishlist, chat/offer, write a review or
+  save store. Screens call `useSignInGate().ask(message, redirect)`; `redirect` is where the
+  login screen returns to.
+- **Session expired**: shown when the server rejects a signed-in session (401). A guest never
+  sees it, and a stale session found at launch is cleared without it.
+
+Account screens opened by a guest still redirect straight to login, and checkout stays open to
+guests.
+
 ## Persistence
 
 Only this value is stored, under `auth.session.v1`:

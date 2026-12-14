@@ -75,6 +75,7 @@ export function createDiscoverService(
   api: ApiClient,
   send: AuthedSender,
   broker: ApiClient | null,
+  readToken: () => Promise<string | null> = async () => null,
 ): DiscoverService {
   const post = (path: string, body: Record<string, unknown>) =>
     api.request<unknown>({ method: 'POST', path, body });
@@ -160,6 +161,8 @@ export function createDiscoverService(
       const payload = await broker.request<unknown>({
         method: 'GET',
         path: `${EXCLUSIVE_PATH}?listingType=${encodeURIComponent(listingType)}&search=`,
+        // Prices are only included for a signed-in user.
+        token: await readToken(),
       });
       // These rows also carry an internal `id`; the listing page opens by `listing_id`.
       return dataRows(payload).map((row, index) =>

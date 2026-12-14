@@ -15,13 +15,11 @@ export interface AccountServiceDependencies {
   logger: Logger;
 }
 
+/** The API refuses with `status: 0` (or `false`) inside a 200 reply. */
 function isRejectedPayload(payload: unknown): boolean {
-  return (
-    typeof payload === 'object' &&
-    payload !== null &&
-    'status' in payload &&
-    (payload as { status?: unknown }).status === false
-  );
+  if (typeof payload !== 'object' || payload === null) return false;
+  const { status } = payload as { status?: unknown };
+  return status === 0 || status === false;
 }
 
 function rejection(

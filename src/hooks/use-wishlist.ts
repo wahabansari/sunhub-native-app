@@ -1,8 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { usePathname, useRouter } from 'expo-router';
+import { usePathname } from 'expo-router';
 import { useState } from 'react';
 
 import { useToast } from '@/components/feedback/toast';
+import { useSignInGate } from '@/contexts/sign-in-gate/sign-in-gate-context';
 import { toUserMessage } from '@/errors';
 import { useAuth } from '@/hooks/use-auth';
 import { wishlistService } from '@/services/wishlist';
@@ -59,7 +60,7 @@ export function useRemoveFromWishlist() {
  */
 export function useWishlistToggle(uuid: string, sellerId?: string) {
   const { state } = useAuth();
-  const router = useRouter();
+  const { ask } = useSignInGate();
   const pathname = usePathname();
   const client = useQueryClient();
   const toast = useToast();
@@ -91,7 +92,7 @@ export function useWishlistToggle(uuid: string, sellerId?: string) {
     isBusy: mutation.isPending,
     toggle: () => {
       if (state.status !== 'authenticated') {
-        router.push({ pathname: '/login', params: { redirect: pathname } });
+        ask('Sign in to save products to your wishlist.', pathname);
         return;
       }
       if (!mutation.isPending) mutation.mutate(!isWishlisted);

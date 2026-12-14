@@ -4,9 +4,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/listing/empty-state';
 import { Bone, SkeletonPulse } from '@/components/motion/bone';
+import { FadeSwap } from '@/components/motion/fade-swap';
 import { colors } from '@/theme/tokens';
 
-function RowsSkeleton() {
+export function RowsSkeleton() {
   return (
     <SkeletonPulse>
       <View className="gap-[14px] px-md pt-md">
@@ -70,31 +71,33 @@ export function PagedList<T>({
   }
 
   return (
-    <FlatList
-      data={data}
-      keyExtractor={keyOf}
-      renderItem={({ item }) => renderItem(item)}
-      showsVerticalScrollIndicator={false}
-      refreshing={isRefreshing}
-      onRefresh={onRefresh}
-      onEndReached={onLoadMore}
-      onEndReachedThreshold={0.6}
-      initialNumToRender={6}
-      windowSize={7}
-      contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: insets.bottom + 24 }}
-      ListHeaderComponent={
-        summary ? (
-          <Text className="font-inter-medium text-[12px] text-muted">{summary}</Text>
-        ) : undefined
-      }
-      ListEmptyComponent={<EmptyState title={emptyTitle} message={emptyMessage} />}
-      ListFooterComponent={
-        isLoadingMore ? (
-          <View className="py-md">
-            <ActivityIndicator color={colors.primary} />
-          </View>
-        ) : undefined
-      }
-    />
+    <FadeSwap>
+      <FlatList
+        data={data}
+        keyExtractor={keyOf}
+        renderItem={({ item }) => renderItem(item)}
+        showsVerticalScrollIndicator={false}
+        refreshing={isRefreshing}
+        onRefresh={onRefresh}
+        onEndReached={onLoadMore}
+        onEndReachedThreshold={0.6}
+        initialNumToRender={6}
+        windowSize={7}
+        contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: insets.bottom + 24 }}
+        ListHeaderComponent={
+          summary ? (
+            <Text className="font-inter-medium text-[12px] text-muted">{summary}</Text>
+          ) : undefined
+        }
+        ListEmptyComponent={<EmptyState title={emptyTitle} message={emptyMessage} />}
+        ListFooterComponent={
+          isLoadingMore ? (
+            <View className="py-md">
+              <ActivityIndicator color={colors.primary} />
+            </View>
+          ) : undefined
+        }
+      />
+    </FadeSwap>
   );
 }

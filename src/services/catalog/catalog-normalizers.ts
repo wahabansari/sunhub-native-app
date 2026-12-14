@@ -160,7 +160,8 @@ export function normalizeDeal(value: RecordValue, index: number): HomeDeal {
       'Solar equipment deal',
     ),
     pricePerWatt: price,
-    compareAt: compareAt > price ? compareAt : undefined,
+    // Without a price there is nothing to compare against ("-100%" otherwise).
+    compareAt: price > 0 && compareAt > price ? compareAt : undefined,
     moq: moqValue(value.moq ?? value.pallet_quantity ?? value.pieces_pallets),
     moqUnit: stringValue(value.moq_unit, 'pallets'),
     location:
@@ -172,9 +173,14 @@ export function normalizeDeal(value: RecordValue, index: number): HomeDeal {
     wattage: textValue(value.wattage),
     shipping: stringValue(terms.shipping ?? terms.incoterms),
     category: listingLabel(value.listing_type) ?? (stringValue(value.sub_category) || undefined),
-    perWatt: value.listing_type === undefined || value.listing_type === 'panels',
+    perWatt: isPerWatt(value.listing_type),
     badges: complianceBadges(value),
   };
+}
+
+/** Only panel listings (and rows that name no type) are priced per watt. */
+export function isPerWatt(listingType: unknown): boolean {
+  return listingType === undefined || listingType === 'panels';
 }
 
 function complianceBadges(item: RecordValue): string[] {

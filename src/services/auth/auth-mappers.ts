@@ -37,6 +37,13 @@ export function parseLoginResponse(payload: unknown): LoginResult {
   }
 
   if (!isSuccessStatus(payload.status)) {
+    // The API reports an unverified email inside a 200 reply, as `code: 403`.
+    if (String(payload.code) === '403') {
+      throw new AppError('AUTH_UNVERIFIED', 'Login was rejected: email not verified', {
+        status: 403,
+        userMessage: readMessages(payload)[0] ?? 'Please verify your email address first.',
+      });
+    }
     rejected(payload, 'Unable to sign in. Check your email and password.');
   }
 

@@ -5,6 +5,7 @@ import { QuantityStepper } from '@/components/cart/quantity-stepper';
 import { BottomBar, DetailCard, ImageGallery, SpecTable } from '@/components/listing/detail-parts';
 import { EmptyState, LoadingState } from '@/components/listing/empty-state';
 import { ListingHeader } from '@/components/listing/listing-header';
+import { FadeSwap } from '@/components/motion/fade-swap';
 import { useGoBack } from '@/hooks/use-go-back';
 import { ReviewsSection } from '@/components/reviews/reviews-section';
 import { useAddToCart } from '@/hooks/use-cart';
@@ -136,7 +137,11 @@ export function ProductDetailScreen({ uuid }: { uuid: string }) {
           onAction={goBack}
         />
       ) : null}
-      {product ? <ProductBody key={`${product.id}:${isPlaceholder}`} product={product} /> : null}
+      {product ? (
+        <FadeSwap>
+          <ProductBody key={`${product.id}:${isPlaceholder}`} product={product} />
+        </FadeSwap>
+      ) : null}
     </View>
   );
 }

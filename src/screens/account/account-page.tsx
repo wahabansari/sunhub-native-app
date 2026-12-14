@@ -1,7 +1,9 @@
-import { Redirect } from 'expo-router';
+import { Redirect, usePathname } from 'expo-router';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
+import { RowsSkeleton } from '@/components/account/paged-list';
+import { FadeSwap } from '@/components/motion/fade-swap';
 import { EmptyState } from '@/components/listing/empty-state';
 import { ListingHeader, type HeaderAction } from '@/components/listing/listing-header';
 import { useAuth } from '@/hooks/use-auth';
@@ -21,8 +23,12 @@ type Props = {
 export function AccountPage({ title, role, actions, children }: Props) {
   const goBack = useGoBack();
   const { state } = useAuth();
+  const pathname = usePathname();
 
-  if (state.status === 'unauthenticated') return <Redirect href="/login" />;
+  // The login screen brings the person back to the page they asked for.
+  if (state.status === 'unauthenticated') {
+    return <Redirect href={{ pathname: '/login', params: { redirect: pathname } }} />;
+  }
 
   const roles = state.user?.roles ?? [];
   const allowed = !role || (role === 'seller' ? isSeller(roles) : isCustomer(roles));
@@ -30,8 +36,10 @@ export function AccountPage({ title, role, actions, children }: Props) {
   return (
     <View className="flex-1 bg-white">
       <ListingHeader title={title} onBack={goBack} actions={actions} />
-      {state.status === 'initializing' ? null : allowed ? (
-        children
+      {state.status === 'initializing' ? (
+        <RowsSkeleton />
+      ) : allowed ? (
+        <FadeSwap>{children}</FadeSwap>
       ) : (
         <EmptyState
           icon="user"

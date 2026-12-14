@@ -21,6 +21,7 @@ Pages outside shopping and the account. Entry point: the **Explore & help** hub 
 
 - Exclusive deal rows have both `id` and `listing_id`. The listing endpoint only accepts
   `listing_id`.
+- Exclusive deal prices are only returned with a session token; guests see "Price on request".
 - Store service filter values are the names in `constants/project-services.ts`.
 - The custom order list asks only for title, status, city, state, date and products. It must not
   request names, emails, phones or street addresses.

@@ -6,6 +6,8 @@ export interface TraderOffer {
   title: string;
   /** The seller's price per unit or watt, when the row carries one. */
   price?: number;
+  /** Panels are priced per watt; batteries, inverters and the rest per unit. */
+  perWatt: boolean;
   status: string;
   updatedAt?: string;
   reason?: string;

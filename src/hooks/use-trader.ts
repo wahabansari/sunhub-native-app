@@ -3,6 +3,7 @@ import { useFocusEffect, usePathname, useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useToast } from '@/components/feedback/toast';
+import { useSignInGate } from '@/contexts/sign-in-gate/sign-in-gate-context';
 import { toUserMessage } from '@/errors';
 import { useAuth } from '@/hooks/use-auth';
 import { traderService } from '@/services/trader';
@@ -44,6 +45,7 @@ export function useStartChat() {
   const { state } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
+  const { ask } = useSignInGate();
   const client = useQueryClient();
   const toast = useToast();
   const busy = useRef(false);
@@ -64,7 +66,7 @@ export function useStartChat() {
     isStarting: mutation.isPending,
     start: (listingId: string) => {
       if (state.status !== 'authenticated') {
-        router.push({ pathname: '/login', params: { redirect: pathname } });
+        ask('Sign in to chat with the seller and make an offer.', pathname);
         return;
       }
       if (busy.current) return;

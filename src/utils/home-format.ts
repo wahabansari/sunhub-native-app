@@ -30,6 +30,8 @@ export function formatPerWatt(value: number, digits = 3): string {
 type PricedDeal = { pricePerWatt: number; perWatt: boolean };
 
 export function dealPrice(deal: PricedDeal, digits = 3) {
+  // Some listings withhold the price (exclusive deals for guests, for example).
+  if (!(deal.pricePerWatt > 0)) return { amount: 'Price on request', short: '', long: '' };
   return deal.perWatt
     ? { amount: formatPerWatt(deal.pricePerWatt, digits), short: '/W', long: 'per watt' }
     : { amount: formatMoney(deal.pricePerWatt), short: '', long: 'per unit' };

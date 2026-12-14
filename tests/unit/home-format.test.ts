@@ -39,6 +39,14 @@ describe('home-format', () => {
     });
   });
 
+  it('says the price is on request instead of showing zero', () => {
+    expect(dealPrice({ pricePerWatt: 0, perWatt: true })).toEqual({
+      amount: 'Price on request',
+      short: '',
+      long: '',
+    });
+  });
+
   it('reads wattage from the field or the deal name', () => {
     expect(wattageOf({ wattage: '415 W', name: 'x' })).toBe('415');
     expect(wattageOf({ name: 'Trina Solar 440W' })).toBe('440');

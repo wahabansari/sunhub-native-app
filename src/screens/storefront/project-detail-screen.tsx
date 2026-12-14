@@ -18,6 +18,7 @@ import { EmptyState } from '@/components/listing/empty-state';
 import { ListingHeader } from '@/components/listing/listing-header';
 import { ImagePlaceholder, RemoteImage } from '@/components/media/remote-image';
 import { Bone, SkeletonPulse } from '@/components/motion/bone';
+import { FadeSwap } from '@/components/motion/fade-swap';
 import { toUserMessage } from '@/errors';
 import { useAuth } from '@/hooks/use-auth';
 import { useGoBack } from '@/hooks/use-go-back';
@@ -122,46 +123,48 @@ export function ProjectDetailScreen() {
           onAction={goBack}
         />
       ) : (
-        <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 28 }}>
-          <Gallery urls={project.imageUrls} title={project.title} />
-          <View className="gap-[16px] p-md">
-            <Text className="font-poppins-semibold text-[20px] leading-[26px] text-ink">
-              {project.title}
-            </Text>
-            <Fact label="Service" value={project.service} />
-            <Fact label="Category" value={project.category} />
-            <Fact label="Location" value={project.location} />
-            <Fact label="Description" value={project.description} />
-            {isOwner ? (
-              <View className="gap-[10px] pt-[8px]">
-                {remove.error ? (
-                  <FormBanner tone="error" message={toUserMessage(remove.error)} />
-                ) : null}
-                <SubmitButton
-                  label="Edit project"
-                  variant="outline"
-                  onPress={() =>
-                    router.push({
-                      pathname: '/account/projects/[projectId]',
-                      params: { projectId: project.id },
-                    })
-                  }
-                />
-                <ConfirmRemove
-                  isBusy={remove.isPending}
-                  onConfirm={() =>
-                    remove.mutate(project.id, {
-                      onSuccess: () => {
-                        toast.show('Project removed', 'info');
-                        goBack();
-                      },
-                    })
-                  }
-                />
-              </View>
-            ) : null}
-          </View>
-        </ScrollView>
+        <FadeSwap>
+          <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 28 }}>
+            <Gallery urls={project.imageUrls} title={project.title} />
+            <View className="gap-[16px] p-md">
+              <Text className="font-poppins-semibold text-[20px] leading-[26px] text-ink">
+                {project.title}
+              </Text>
+              <Fact label="Service" value={project.service} />
+              <Fact label="Category" value={project.category} />
+              <Fact label="Location" value={project.location} />
+              <Fact label="Description" value={project.description} />
+              {isOwner ? (
+                <View className="gap-[10px] pt-[8px]">
+                  {remove.error ? (
+                    <FormBanner tone="error" message={toUserMessage(remove.error)} />
+                  ) : null}
+                  <SubmitButton
+                    label="Edit project"
+                    variant="outline"
+                    onPress={() =>
+                      router.push({
+                        pathname: '/account/projects/[projectId]',
+                        params: { projectId: project.id },
+                      })
+                    }
+                  />
+                  <ConfirmRemove
+                    isBusy={remove.isPending}
+                    onConfirm={() =>
+                      remove.mutate(project.id, {
+                        onSuccess: () => {
+                          toast.show('Project removed', 'info');
+                          goBack();
+                        },
+                      })
+                    }
+                  />
+                </View>
+              ) : null}
+            </View>
+          </ScrollView>
+        </FadeSwap>
       )}
     </View>
   );

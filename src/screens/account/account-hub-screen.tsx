@@ -1,9 +1,10 @@
 import { useRouter } from 'expo-router';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { MenuRow, StatusChip } from '@/components/account/account-parts';
+import { ActionSheet } from '@/components/feedback/action-sheet';
 import { FormBanner } from '@/components/forms/form-banner';
 import { SubmitButton } from '@/components/forms/submit-button';
 import { useAuth } from '@/hooks/use-auth';
@@ -30,6 +31,7 @@ export function AccountHubScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { state, signOut } = useAuth();
+  const [confirmingSignOut, setConfirmingSignOut] = useState(false);
   const user = state.user;
   const roles = user?.roles ?? [];
   const name = [user?.firstName, user?.lastName].filter(Boolean).join(' ') || 'Sunhub member';
@@ -196,12 +198,28 @@ export function AccountHubScreen() {
         <SubmitButton
           label="Sign out"
           variant="outline"
-          onPress={() => {
-            void signOut().then(() => router.replace('/'));
-          }}
+          onPress={() => setConfirmingSignOut(true)}
           isLoading={state.isSubmitting}
         />
       </ScrollView>
+      <ActionSheet
+        visible={confirmingSignOut}
+        title="Sign out?"
+        message="You can sign back in anytime. Your cart is saved to your account."
+        layout="row"
+        onClose={() => setConfirmingSignOut(false)}
+        actions={[
+          { label: 'Cancel', variant: 'outline', onPress: () => setConfirmingSignOut(false) },
+          {
+            label: 'Sign out',
+            variant: 'danger',
+            onPress: () => {
+              setConfirmingSignOut(false);
+              void signOut().then(() => router.replace('/'));
+            },
+          },
+        ]}
+      />
     </AccountPage>
   );
 }

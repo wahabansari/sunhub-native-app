@@ -27,6 +27,8 @@ export interface SellerDeal {
   listingId: string;
   title: string;
   price?: number;
+  /** Panels are priced per watt; batteries, inverters and the rest per unit. */
+  perWatt: boolean;
   status: string;
   createdAt?: string;
   updatedAt?: string;

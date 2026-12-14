@@ -4,13 +4,7 @@ import type { ReactNode } from 'react';
 import { isAppError } from '@/errors/app-error';
 import { emitSessionExpired } from '@/services/auth/session-events';
 
-const MAX_RETRIES = 1;
-
-/** Retry once on network, timeout or server failures; a rejected request (4xx) will not succeed on retry. */
-function shouldRetry(failureCount: number, error: unknown): boolean {
-  if (failureCount >= MAX_RETRIES) return false;
-  return !(isAppError(error) && error.status !== undefined && error.status < 500);
-}
+import { retryDelay, shouldRetry } from './query-retry';
 
 /** A 401 from the API means the stored session is no longer valid; the auth provider signs the user out. */
 function reportIfSessionExpired(error: unknown): void {
@@ -25,6 +19,7 @@ const queryClient = new QueryClient({
       staleTime: 5 * 60 * 1000,
       gcTime: 30 * 60 * 1000,
       retry: shouldRetry,
+      retryDelay,
       refetchOnWindowFocus: false,
       refetchOnReconnect: true,
     },

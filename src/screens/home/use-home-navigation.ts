@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { useMemo } from 'react';
 import { Linking } from 'react-native';
 
-import { showComingSoon } from '@/components/feedback/notices';
+import { useToast } from '@/components/feedback/toast';
 import { env } from '@/config/env';
 import { useAuth } from '@/hooks/use-auth';
 import { useAddToCart } from '@/hooks/use-cart';
@@ -23,6 +23,7 @@ export function useHomeNavigation(scrollToPickup: () => void) {
   const router = useRouter();
   const chatStarter = useStartChat();
   const { add } = useAddToCart();
+  const toast = useToast();
   const { state } = useAuth();
   const isSignedIn = state.status === 'authenticated';
 
@@ -57,8 +58,8 @@ export function useHomeNavigation(scrollToPickup: () => void) {
       openCart: () => router.push('/cart'),
       addToCart: (product: HomeProduct) =>
         add(product.id, product.moq ?? 1, { moq: product.moq, stock: product.stock }),
-      comingSoon: showComingSoon,
+      comingSoon: (feature: string) => toast.show(`${feature} are coming soon.`, 'info'),
     }),
-    [add, chatStarter, isSignedIn, router, scrollToPickup],
+    [add, chatStarter, isSignedIn, router, scrollToPickup, toast],
   );
 }

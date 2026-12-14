@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useRouter } from 'expo-router';
 import { useCallback } from 'react';
 
 import { useToast } from '@/components/feedback/toast';
@@ -47,11 +48,16 @@ export function useAddToCart() {
   const client = useQueryClient();
   const toast = useToast();
   const key = useCartKey();
+  const router = useRouter();
 
   const mutation = useMutation({
     mutationFn: ({ uuid, qty, moq, stock }: { uuid: string; qty: number } & Limits) =>
       cartService.addItem(uuid, qty, { moq: moq ?? 1, stock: stock ?? Number.MAX_SAFE_INTEGER }),
-    onSuccess: () => toast.show('Added to cart'),
+    onSuccess: () =>
+      toast.show('Added to cart', 'success', {
+        label: 'View cart',
+        onPress: () => router.push('/cart'),
+      }),
     onError: (error) => toast.show(toUserMessage(error), 'error'),
     onSettled: () => client.invalidateQueries({ queryKey: key }),
   });

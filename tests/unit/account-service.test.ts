@@ -64,6 +64,18 @@ describe('account service', () => {
     });
   });
 
+  it('treats status 0 as a refusal, not as a sent email', async () => {
+    const request = vi.fn().mockResolvedValue({
+      status: 0,
+      code: '400',
+      errors: ["We can't find an user with that email address."],
+    });
+
+    await expect(serviceWith(request).requestPasswordReset('a@b.co')).rejects.toMatchObject({
+      userMessage: "We can't find an user with that email address.",
+    });
+  });
+
   it('uses server messages from rejected 4xx responses and a fallback otherwise', async () => {
     const rejected = vi
       .fn()

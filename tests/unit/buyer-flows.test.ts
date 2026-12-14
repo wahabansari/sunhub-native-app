@@ -116,6 +116,12 @@ describe('trader offers and chat', () => {
       pagination: { current_page: 1, last_page: 3 },
     });
 
+    const battery = normalizeOffers({
+      data: [{ listing: { listing_id: 'B1', listing_type: 'batteries', seller_price: 19550 } }],
+    });
+    expect(battery.items[0].perWatt).toBe(false);
+    expect(page.items[0].perWatt).toBe(true);
+
     expect(page.hasMore).toBe(true);
     expect(page.items).toMatchObject([
       { offerId: '55', listingId: 'L1', title: 'Trina deal', price: 0.21 },

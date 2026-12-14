@@ -32,6 +32,17 @@ describe('login and profile responses', () => {
     ).toThrowError(expect.objectContaining({ userMessage: 'Invalid credentials' }));
   });
 
+  it('recognises an unverified account reported inside a 200 reply', () => {
+    expect(() =>
+      parseLoginResponse({ status: 0, code: '403', errors: ['Please verify your email.'] }),
+    ).toThrowError(
+      expect.objectContaining({
+        code: 'AUTH_UNVERIFIED',
+        userMessage: 'Please verify your email.',
+      }),
+    );
+  });
+
   it('reads a profile whether the server says true or 1', () => {
     const profile = (status: unknown) => ({
       status,

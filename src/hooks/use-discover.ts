@@ -58,8 +58,10 @@ export function useVideoCategories() {
 }
 
 export function useExclusiveDeals(listingType: string) {
+  // Signing in changes the answer (prices appear), so it is part of the cache key.
+  const signedIn = useAuth().state.status === 'authenticated';
   const query = useQuery({
-    queryKey: ['catalog', 'exclusive', listingType],
+    queryKey: ['catalog', 'exclusive', listingType, signedIn],
     queryFn: () => discoverService.listExclusiveDeals(listingType),
     staleTime: STALE_MS,
   });

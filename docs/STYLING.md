@@ -94,6 +94,14 @@ changes, update both files in the same change and run `npm run format`.
 - Use `StyleSheet` for runtime-computed values, animated styles, or
   third-party components that reject `className`.
 
+## Feedback
+
+- Toasts (`useToast().show(message, tone, action)`) sit above the bottom button bar. `success`
+  is a white pill (with an optional action such as "View cart"), `error` is red, `info` is blue.
+- Questions that need an answer use `components/feedback/action-sheet.tsx`, not `Alert.alert`.
+- Destructive buttons use `danger`.
+- Put classes on a plain `View` inside `Animated.View`, so the animated wrapper only animates.
+
 ## Testing
 
 - Vitest runs with `test.css: false`; tests must not parse real CSS.
