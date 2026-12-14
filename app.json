@@ -34,7 +34,8 @@
       ],
       "expo-router",
       ["@stripe/stripe-react-native", {}],
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-status-bar"
     ],
     "scheme": "sunhub",
     "experiments": {
